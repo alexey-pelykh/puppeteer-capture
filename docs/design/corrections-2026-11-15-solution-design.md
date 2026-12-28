@@ -1,10 +1,11 @@
 # Solution Design: 2026-11-15 Corrections (capture-hang premise, error name, CI Node lines, scope-doc claim audit)
 
 **Created**: 2026-11-15
-**PRD**: [`docs/requirements/corrections-2026-11-15-prd.md`](../requirements/corrections-2026-11-15-prd.md) (`dor_status: failed` — DoR check 6 only: all fifteen requirements are pipeline-authored and await owner ratification)
+**PRD**: [`docs/requirements/corrections-2026-11-15-prd.md`](../requirements/corrections-2026-11-15-prd.md) (`dor_status: failed` — DoR check 1 only: the problem statement and success criteria were composed by the pipeline and await the owner; all fifteen requirements are owner-ratified)
 **Baseline**: `482eed3` (on `origin/main`), 2026-11-15
-**Mode**: autonomous (no person present). Every decision below is an author-chosen default awaiting the owner's
-ratification unless it says otherwise. The design was put to the two ratification lenses (§ 17).
+**Mode**: autonomous (no person present). Every decision below was written as an author-chosen default. The owner
+ratified D-2 to D-5 on 2026-12-28, and D-1 follows from owner-ratified REQ-004 (§ 12). The design was put to the two
+ratification lenses (§ 17).
 
 Tracks run: Technical Architecture, Infrastructure (CI pipeline only), Security Architecture (disclosure only),
 Testing Architecture. Not run, with the signal absent: Data Architecture (no persistent data), UX/IA, UX Prototype and
@@ -14,7 +15,8 @@ latency target), Integration (no external system).
 ## 1. Goals and Drivers
 
 - G1: the five capture-hang documents state the `protocolTimeout` bound and, per public call, which waits stay
-  endless and why, each with a citation (REQ-001, REQ-002); #339–#342 each carry one linking comment (REQ-003).
+  endless and why, each with a citation (REQ-001, REQ-002); #339–#342 each carry one linking comment and a one-line
+  body notice that links it (REQ-003).
 - G2: the README, the export and `err.name` of the missing-arguments error agree, held by a test (REQ-010, REQ-011).
 - G3: CI tests Node 22, 24 and 26, each named explicitly, and `CLAUDE.md` says so (REQ-020–REQ-022).
 - G4: one audit record lists every CI, runtime and tooling claim in the six 2026-11-14 sets with source and
@@ -27,7 +29,8 @@ latency target), Integration (no external system).
 - Any change to capture behaviour, timeouts, the watchdog (#340), the deadlock fix (#339) or `stop()` (#341).
 - Any answer to a pending owner decision: watchdog default and off-switch, option and error names, `stop()` after a
   stall, release type, #341 priority, `waitForTimeout()` on stop, #332, #335, #338, #347.
-- Editing existing issue bodies, titles, labels or states.
+- Editing existing issue bodies, titles, labels or states, apart from the one-line notice C1 adds to the top of the
+  #339–#342 bodies (REQ-003, amended 2026-12-28).
 - Correcting `docs/design/typescript-7-adoption-solution-design.md:25` (held by the owner behind #335).
 - Changing which puppeteer versions CI tests, or touching any workflow other than `.github/workflows/ci.yml`.
 
@@ -46,7 +49,7 @@ Four independent changes, each one pull request:
 
 | Change | Files touched | External systems |
 |---|---|---|
-| C1 premise correction | the five capture-hang documents | GitHub Issues (four comments) |
+| C1 premise correction | the five capture-hang documents | GitHub Issues (four comments, four body notices) |
 | C2 error name | `README.md`, one unit test file (`src/*.unit.test.ts`); `CHANGELOG.md` only on the code-change route | none |
 | C3 Node lines | `.github/workflows/ci.yml`, `CLAUDE.md` | GitHub Actions, `actions/setup-node` |
 | C4 claim audit | one new audit record; line corrections in free sets; new issues for claims in held or pending sets | GitHub Issues |
@@ -125,8 +128,9 @@ C1 and C4 both read the capture-hang set; C4 references C1 for that set (REQ-035
    on, naming the decision (this PRD's OQ-1 to OQ-4).
 6. After merge, post one comment on each of #339–#342 (REQ-003). Each comment quotes the body sentences it
    overrides (for #340, its opening "A frame capture can wait forever. Nothing bounds the wait…"), states the bound
-   in two sentences and links the bound table at the merge commit. No body edit. Whether the owner also wants a
-   one-line notice at the top of each body is open question Q-9; until it is answered, comments only.
+   in two sentences and links the bound table at the merge commit. Then add a one-line notice at the top of each of
+   the four bodies, saying the premise is corrected and linking that issue's comment (REQ-003, amended 2026-12-28 by
+   the owner's answer to Q-9). The notice is the only body edit; the rest of each body stays as it is.
 
 The bound table C1 writes (statements to confirm against source, § 2 Evidence of the PRD; the executor corrects any
 cell its trace contradicts):
@@ -146,23 +150,29 @@ Plus the wait that no `protocolTimeout` setting bounds, already in the capture-h
 
 ### C2 — error name
 
-Recommended route (D-2): documentation plus a test, no API change. The README § Error Classes entry names the
-import (`MissingRequiredArgs`) and states that `err.name` is `MissingHeadlessExperimentalRequiredArgs`, and says
+Route (D-2, owner-ratified 2026-12-28): documentation plus a test, no API change. The README § Error Classes entry
+names the import (`MissingRequiredArgs`) and states that `err.name` is `MissingHeadlessExperimentalRequiredArgs`, and says
 to match with `instanceof`. The neighbouring `NotChromeHeadlessShell` entry states its `err.name` too
 (`NotChromeHeadlessShell`, from `this.name = this.constructor.name`), so the section treats both errors alike. The
 README text describes these two errors only and sets no naming rule: the pending capture-hang error-name decision
 (#342) inherits nothing from it. A unit test triggers `validateBrowserArgs` with a browser whose `spawnargs` lack
 `--enable-begin-frame-control` (a required argument #352 keeps), and asserts `instanceof MissingRequiredArgs` and
 `err.name === 'MissingHeadlessExperimentalRequiredArgs'` — the exact string the README states. No `CHANGELOG.md` `### Changed` entry, because nothing public changes (REQ-011
-does not fire); a `### Fixed` line for the README is optional. If the owner instead picks a code route (§ 12b), REQ-011
-fires.
+does not fire); a `### Fixed` line for the README is optional. The owner ratified this route over the code routes in
+§ 12b on 2026-12-28.
 
 ### C3 — Node lines
 
-Recommended route (D-3): `build` matrix `node-version: [lts/jod, lts/krypton]` (adds two cells, one per OS), and the
-`integration` job's `node-version: lts/*` becomes the explicit major `26`. Result: Node 22 and 24 tested by `build`
-(lint, unit and browser tests at the pinned puppeteer), Node 26 by every integration cell. `CLAUDE.md` § Testing "CI
-matrix" lists the three. The two new `build (…, lts/krypton)` contexts are not made required (that is #333/#334).
+Route (D-3, owner-ratified 2026-12-28): `build` matrix `node-version: [lts/jod, lts/krypton]` (adds two cells, one
+per OS), and the `integration` job's `node-version: lts/*` becomes the explicit major `26`. Result: Node 22 and 24
+tested by `build` (lint, unit and browser tests at the pinned puppeteer), Node 26 by every integration cell.
+`CLAUDE.md` § Testing "CI matrix" lists the three. The two new `build (…, lts/krypton)` contexts are not made required
+(that is #333/#334).
+
+If a Node 24 cell fails in C3's pull request, the failure is fixed before C3 merges; C3 never lands with a red cell (Q-8).
+The reason: the owner's 2026-11-14 decision that the aggregate `ci-ok` job requires `build` and every integration
+cell (#333, #334) makes a known-red cell block every merge. A failure is unlikely: CI run 40667214538 (2026-10-28)
+printed `node: v24.21.0` and `Tests:       90 passed, 90 total`.
 
 ### C4 — claim audit
 
@@ -229,7 +239,7 @@ eight fields:
 | CB-1 bound paragraph | document text | C1 | REQ-001 |
 | CB-2 bound table | document table in `docs/design/capture-hang-solution-design.md` | C1 | REQ-002 |
 | CB-3 pending-decision open-question rows | document rows in capture-hang PRD § 8 and design § 14 | C1 | REQ-004 |
-| CB-4 issue comments | four GitHub comments (#339–#342) | C1 | REQ-003 |
+| CB-4 issue comments | four GitHub comments and four one-line body notices (#339–#342) | C1 | REQ-003 |
 | CB-5 README error entry | `README.md` § Error Classes | C2 | REQ-010 |
 | CB-6 error-name unit test | test case in a `*.unit.test.ts` file | C2 | REQ-010 |
 | CB-7 CHANGELOG entry | `CHANGELOG.md` `[Unreleased]` (code route only) | C2 | REQ-011 |
@@ -247,7 +257,8 @@ No entity model: no persistent data.
 
 - C3 at runtime: a pull request triggers `ci`; `build` now runs four cells (2 OS × 2 Node lines), `integration` runs
   118 cells on Node 26. `actions/setup-node` resolves `lts/krypton` to the newest 24.x and `26` to the newest 26.x.
-- C1 and C4 have no runtime; their only interaction is `gh issue comment` (C1) and `gh issue create` (C4).
+- C1 and C4 have no runtime; their only interaction is `gh issue comment` and `gh issue edit` for the body notices
+  (C1) and `gh issue create` (C4).
 
 ## 11. Crosscutting Concepts
 
@@ -273,7 +284,7 @@ output, one adds a unit test.
 | CAP-PREMISE | the false premise survives in a capture-hang file, or a sentence contradicts the bound table with nothing saying which wins | over the five capture-hang files only: `grep -c protocolTimeout` ≥ 1 per file and `grep -n 'nothing bounds a frame request'` empty; then a reviewer in a fresh context, given the five changed files, the bound table and the inventory, reads the files in full and lists any sentence about how long a call waits after a stall that the inventory lacks or misclassifies, and any note that contradicts the table (the check fails on any listed sentence); every protected line byte-identical (`git diff` shows notes only as added lines); the 2026-09-19 and 2026-11-14 CI stalls still described | document check, independent review | REQ-001, REQ-002, REQ-004 |
 | CAP-BOUND-TABLE | a bound statement is wrong or uncited | review: eight cells (four rows × two settings), each with `file:line` at a named revision, the `protocolTimeout: 0` cells included; the A-1 trace recorded | review | REQ-002 |
 | CAP-NO-DECISION | the correction answers a pending decision | review of the diff: no REQ/DD/AC/option/error/default line changed; OQ rows added | review | REQ-004 |
-| CAP-COMMENTS | issues not told, or edited instead | `gh issue view {N} --json body,comments` for 339–342: body unchanged, one comment each, quoting the body sentences it overrides | tracker check | REQ-003 |
+| CAP-COMMENTS | issues not told, or edited beyond the notice | `gh issue view {N} --json body,comments` for 339–342: one comment each, quoting the body sentences it overrides; the body opens with a one-line notice linking that comment and is otherwise unchanged | tracker check | REQ-003 |
 | CAP-ERRNAME | README and `err.name` disagree | new unit test (Jest, `npm run test`) | unit | REQ-010 |
 | CAP-CHANGELOG | API change unlogged | `CHANGELOG.md` read, code route only | document check | REQ-011 |
 | CAP-NODE-LINES | a supported line untested | CI log of the PR run: `v22.`, `v24.`, `v26.` present | CI observation | REQ-020 |
@@ -291,16 +302,17 @@ review. No AI component: the plan's AI/LLM section is N/A.
 
 | ID | Decision | Alternatives | Why | Status |
 |---|---|---|---|---|
-| D-1 | C1 adds a paragraph and a bound table and changes no requirement or decision text | rewrite the capture-hang requirements around the corrected premise | rewriting would answer the pending watchdog, release-type and #341 decisions (REQ-004) | author-chosen default, ratification pending |
-| D-2 | C2 by documentation plus a test, no API change | (b) set `this.name = 'MissingRequiredArgs'`; (c) also export the class under its own name | (b) changes a public value callers may match; (c) widens the API surface for a naming fix; the doc route fixes the reader's problem with no compatibility cost | author-chosen default, ratification pending (PRD OQ-5) |
-| D-3 | C3 adds `lts/krypton` to `build` and pins `integration` to `26` | (b) add Node 24 to `integration` (doubles 118 cells); (c) a separate single-OS Node 24 job; (d) keep `lts/*` and add `lts/krypton` to `build` | (b) costs 118 cells; (c) adds a job and a context for the same coverage as two build cells; (d) leaves a moving alias, which is how Node 24 dropped out unseen (REQ-021) | author-chosen default, ratification pending |
-| D-4 | C4 corrects false claims in place only in phantom-required-checks, the one set no pending item freezes, and files one issue per false claim in the other five | (b) file an issue for every false claim; (c) correct everything in place; (d) decide per line whether a pending decision covers it | (b) multiplies items for one-line fixes; (c) breaks REQ-032; (d) leaves the executor to judge what the owner's pending calls cover, which is the judgment REQ-032 exists to withhold | author-chosen default, ratification pending (PRD OQ-6, OQ-7) |
-| D-5 | C4 runs as six items, one per set, each writing its own record `docs/audits/{set}-claims-audit.md` | (b) one item and one record with a section per set; (c) one issue comment per set | (b) exceeds one reviewable change, and six PRs appending to one file conflict; (c) a comment is not reviewable alongside the corrections and is not a dated committed snapshot (PRD § 15.6) | author-chosen default, ratification pending |
+| D-1 | C1 adds a paragraph and a bound table and changes no requirement or decision text | rewrite the capture-hang requirements around the corrected premise | rewriting would answer the pending watchdog, release-type and #341 decisions (REQ-004) | follows from owner-ratified REQ-004 (2026-12-28) |
+| D-2 | C2 by documentation plus a test, no API change | (b) set `this.name = 'MissingRequiredArgs'`; (c) also export the class under its own name | (b) changes a public value callers may match; (c) widens the API surface for a naming fix; the doc route fixes the reader's problem with no compatibility cost | owner-ratified 2026-12-28 (resolves PRD OQ-5) |
+| D-3 | C3 adds `lts/krypton` to `build` and pins `integration` to `26` | (b) add Node 24 to `integration` (doubles 118 cells); (c) a separate single-OS Node 24 job; (d) keep `lts/*` and add `lts/krypton` to `build` | (b) costs 118 cells; (c) adds a job and a context for the same coverage as two build cells; (d) leaves a moving alias, which is how Node 24 dropped out unseen (REQ-021) | owner-ratified 2026-12-28 |
+| D-4 | C4 corrects false claims in place only in phantom-required-checks, the one set no pending item freezes, and files one issue per false claim in the other five | (b) file an issue for every false claim; (c) correct everything in place; (d) decide per line whether a pending decision covers it | (b) multiplies items for one-line fixes; (c) breaks REQ-032; (d) leaves the executor to judge what the owner's pending calls cover, which is the judgment REQ-032 exists to withhold | owner-ratified 2026-12-28 (resolves PRD OQ-6, OQ-7) |
+| D-5 | C4 runs as six items, one per set, each writing its own record `docs/audits/{set}-claims-audit.md` | (b) one item and one record with a section per set; (c) one issue comment per set | (b) exceeds one reviewable change, and six PRs appending to one file conflict; (c) a comment is not reviewable alongside the corrections and is not a dated committed snapshot (PRD § 15.6) | owner-ratified 2026-12-28 |
 
 ## 12b. Alternatives Considered and Drawbacks
 
 - D-2's drawback: `err.name` keeps a name that differs from the import, so a caller who switches on `err.name` must
-  use the long name. The README says so. The code routes stay open to the owner.
+  use the long name. The README says so. The owner ratified the documentation route over the code routes on
+  2026-12-28.
 - D-3's drawback: pinning `26` means the integration line stays on 26 after Node 28 becomes LTS, until a commit moves
   it. That is REQ-021's intent. `build` grows from two to four cells.
 - D-4's drawback: corrections in free sets ride in the audit PR, so that PR mixes a new record with edits; reviewers
@@ -320,7 +332,7 @@ review. No AI component: the plan's AI/LLM section is N/A.
 
 | Component | Verdict | Basis |
 |---|---|---|
-| CB-1 … CB-4 | FEASIBLE | text edits and four comments; the A-1 trace is a read of two published tarballs |
+| CB-1 … CB-4 | FEASIBLE | text edits, four comments and four body notices; the A-1 trace is a read of two published tarballs |
 | CB-5 … CB-7 | FEASIBLE | `validateBrowserArgs` already throws the error; an existing unit test file mocks a browser for it (per the capture-hang design F-1, `src/PuppeteerCaptureViaHeadlessExperimental.unit.test.ts:14-21`) |
 | CB-8 … CB-10 | FEASIBLE | `actions/setup-node` accepts LTS codenames and majors |
 | CB-11, CB-12 | FEASIBLE | six sets of reading, one item each; bounded by the PRD § 3 circuit breaker |
@@ -333,7 +345,7 @@ review. No AI component: the plan's AI/LLM section is N/A.
 | RK-2 | C1 reads as answering a pending decision | 2 | 3 | 6 MEDIUM | D-1; CAP-NO-DECISION review |
 | RK-3 | C2's README edit conflicts with #352 (same README area and source file) | 2 | 1 | 2 LOW | whichever lands second rebases; no shared lines in `src/` on the recommended route |
 | RK-4 | The audit's claim density is higher than one PR can carry | 2 | 2 | 4 MEDIUM | circuit breaker; Stage 3 granularity evaluation may split per set |
-| RK-5 | Node 24 fails a test today | 2 | 2 | 4 MEDIUM | that is the signal C3 exists to surface; the failure becomes its own item, C3 still lands with the cell red only after the owner agrees |
+| RK-5 | Node 24 fails a test today | 2 | 2 | 4 MEDIUM | that is the signal C3 exists to surface; the failure becomes its own item and is fixed before C3 merges; C3 never lands with a red cell (Q-8) |
 | RK-6 | A security-relevant claim reaches a public record | 1 | 3 | 3 LOW | REQ-034, CAP-DISCLOSURE |
 
 No HIGH risks. No rabbit holes: each change survives a tenfold overrun of any one part except CB-11, which the
@@ -344,10 +356,10 @@ circuit breaker bounds.
 | ID | Question | Load-bearing for this design? |
 |---|---|---|
 | PRD OQ-1 … OQ-4 | watchdog default and off-switch, release type, #341 priority, `waitForTimeout()` on stop | No for this design: C1 records them as questions and needs no answer to proceed. They are load-bearing for #339–#341, not here |
-| PRD OQ-5 | error route | Resolved by default D-2, ratification pending |
-| PRD OQ-6, OQ-7 | audit routing | Resolved by default D-4, ratification pending |
-| Q-8 | RK-5: if Node 24 fails today, land C3 with a red cell, or fix first? | Not load-bearing until observed |
-| Q-9 | May the premise item add a one-line notice at the top of the #339–#342 bodies, beside its comments? | No: C1 posts comments only until the owner answers (REQ-003 as drafted) |
+| PRD OQ-5 | error route | Resolved by D-2, owner-ratified 2026-12-28 |
+| PRD OQ-6, OQ-7 | audit routing | Resolved by D-4, owner-ratified 2026-12-28 |
+| Q-8 | RK-5: if Node 24 fails today, land C3 with a red cell, or fix first? | Settled: fix first; C3 never lands with a red cell (§ 4 C3). Reason: the owner's 2026-11-14 decision that the aggregate `ci-ok` job requires `build` and every integration cell (#333, #334) makes a known-red cell block every merge. Evidence: CI run 40667214538 (2026-10-28) printed `node: v24.21.0` and `Tests:       90 passed, 90 total` |
+| Q-9 | May the premise item add a one-line notice at the top of the #339–#342 bodies, beside its comments? | Answered by the owner on 2026-12-28: comment plus body notice. REQ-003 is amended, and C1 step 6 adds the notice |
 
 ## 15. Glossary
 
@@ -401,18 +413,20 @@ blocks.
 | CB-11 | component | REQ-030, REQ-033, REQ-034, REQ-035 | § 5 | traced |
 | CB-12 | component | REQ-031, REQ-032 | § 5 | traced |
 
-No PHANTOM rows. Every traced requirement is itself ratification-pending (PRD § 14).
+No PHANTOM rows. Every traced requirement is owner-ratified (PRD § 14: 2026-12-12, and 2026-12-28 for REQ-034 and
+REQ-035).
 
 ## 17. Ratification
 
-Two lenses read the PRD and this document on 2026-11-15, each in its own context. No person was present, so the
-design stays `status: draft` and every decision above stays ratification-pending.
+Two lenses read the PRD and this document on 2026-11-15, each in its own context. No person was present then. On
+2026-12-28 the owner ratified D-2 to D-5 and answered Q-9. D-1 follows from owner-ratified REQ-004. Q-8 was settled
+as fix first, from the owner's 2026-11-14 required-checks decision (§ 14). The design's status is `ratified`.
 
 | Lens | Verdict | What it raised | What changed |
 |---|---|---|---|
 | Product | CONFIRM | the premise grep would match this run's own documents; it missed `feature.md:29` and the CI-stall clause; which audit sets are free was left to the executor; the error-name test could remove a flag #352 deletes; the README entry could read as a naming rule; no item should be built before the owner ratifies | the grep runs over the five files; C1 step 3 inventory and the stall review; the set table names the one free set (D-4); the test omits `--enable-begin-frame-control`; the README text sets no rule; the gate below |
 | UX | BLOCKING-CONCERN; first re-check STILL-BLOCKING; second re-check RESOLVED | C1 corrected one sentence and left other "unbounded" sentences contradicting it with nothing saying which wins; the `0` cells lacked citations; the audit record had no path, header or full row schema; `unverifiable` rows had no next step; a row could not name a commit not yet merged; only one README error entry would state its `err.name` | C1 steps 2–3: the paragraph says `start()` stays endless; the inventory is built by reading, with the search only a seed; five kinds; per-call notes that cite a table row, on their own line; the inventory committed beside the table; an independent full-read review in CAP-PREMISE; a fourth table row for `start()` setup calls; citations added; § 4 C4 gives the path, header and eight fields; step 5 routes `unverifiable` rows and uses `corrected in PR #N`; both README entries state `err.name` |
 
-**Build gate.** The PRD is `dor_status: failed` on provenance alone: its requirements were written by the pipeline
-and await the owner. Every item scoped from this design says so, and `/do` confirms the owner has ratified the PRD
-§ 14 rows an item cites before it builds that item.
+**Build gate.** The owner ratified every PRD § 14 row, one at a time, on 2026-12-12 and 2026-12-28. The PRD's
+`dor_status` stays `failed`, on check 1 only: its problem statement and success criteria await the owner. `/do`
+confirms the owner has ratified the PRD § 14 rows an item cites before it builds that item.
