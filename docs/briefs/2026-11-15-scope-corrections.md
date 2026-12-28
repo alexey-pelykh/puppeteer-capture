@@ -7,6 +7,9 @@ status: open-pending
 
 # Scope Brief: 2026-11-15 corrections (capture-hang premise, error name, Node lines, scope-document claims)
 
+> 2026-12-28: the owner split this run's requirements by domain. REQ-001–004 now live in #354, REQ-010/011 in #355,
+> REQ-020–022 in #356, and REQ-030–035 in `docs/requirements/scope-claims-audit-prd.md`.
+
 ## Problem
 
 Four things in puppeteer-capture say something the code or CI does not do, or were never checked:
@@ -99,11 +102,11 @@ in #355, and the inventory copy in #354's PR body.
 **Assertion**: 5/6 declared artifacts verified, 1 amended-absent, 0 repaired
 **Disposition**: 0 tracked, 5 committed here, 0 ignored, 0 undeterminable, 0 filed — of 5 artifacts (`T+C+G+D` partitions `S`; `F` counts filings and overlaps `G` and `D`)
 
-- **PRD** — `docs/requirements/corrections-2026-11-15-prd.md` [committed here] — lean profile: EARS
+- **PRD** — `docs/requirements/scope-claims-audit-prd.md` [committed here] — lean profile: EARS
   requirements REQ-001 to REQ-035. `dor_status: failed` on the problem-statement check only (re-run 2026-12-28).
 - **Requirements run report** — `docs/briefs/2026-11-15-requirements-corrections.md` [committed here]
-- **Solution design** — `docs/design/corrections-2026-11-15-solution-design.md` [committed here], brief
-  `docs/design/corrections-2026-11-15-brief.md` [committed here] — brief `status: ratified` since 2026-12-28: the
+- **Solution design** — `docs/design/scope-claims-audit-solution-design.md` [committed here], brief
+  `docs/design/scope-claims-audit-brief.md` [committed here] — brief `status: ratified` since 2026-12-28: the
   requirements and D-2 to D-5 are owner-ratified, and D-1 follows from owner-ratified REQ-004.
 - **Feature files** — none (amended-absent): every item is prose or configuration work, and each acceptance
   criterion names the command or review that decides it.
