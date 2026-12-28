@@ -26,7 +26,8 @@ Four things in puppeteer-capture say something the code or CI does not do, or we
 1. **#354 — (docs) correct the capture-hang premise: puppeteer-core bounds each CDP call by protocolTimeout.** A
    cited bound table and a shared paragraph in the five capture-hang files. Every sentence about how long a call
    waits after a stall is inventoried by reading and sorted into five kinds; prose is reworded, protected text gets
-   a per-call note on its own line. One comment on each of #339–#342 after merge.
+   a per-call note on its own line. One comment on each of #339–#342 after merge, and a one-line notice at the top
+   of each of those bodies linking it.
 2. **#355 — (docs) README: state the runtime err.name of each error class and hold it with a test.** Both README
    error entries state their `err.name`; one unit test asserts the class and the exact string. No API change.
 3. **#356 — (chore) ci: test Node 24 and name every tested Node line.** `build` adds `lts/krypton`; `integration`
@@ -41,11 +42,13 @@ Four things in puppeteer-capture say something the code or CI does not do, or we
 - **Held — the TypeScript 7 design's Node line** (`docs/design/typescript-7-adoption-solution-design.md:25` says CI
   runs Node `lts/jod` in every integration cell; integration cells run `lts/*`). The owner holds it behind the
   TypeScript 7 call (#335): no item, and #360 records it by reference to the hold.
-- Not in this run: pending owner decisions on #332, #335, #338, #339–#342 and #347; edits to any existing issue.
+- Not in this run: pending owner decisions on #332, #335, #338, #339–#342 and #347; edits to any existing issue,
+  apart from the one-line notices #354 adds to #339–#342.
 
 ## Key Decisions
 
-All are pipeline defaults, ratification pending.
+Written as pipeline defaults. The owner ratified D-2 to D-5 on 2026-12-28. D-1 follows from owner-ratified REQ-004.
+Item 6 was settled on 2026-12-28 without asking the owner, for the reason it states.
 
 1. **D-1 — the premise correction answers no pending decision.** It adds facts, a bound table and notes, and changes
    no requirement, decision, option name, error name or default. The bearing on the watchdog default, release type,
@@ -69,7 +72,9 @@ All are pipeline defaults, ratification pending.
 
 **Verdict: FAIL** — one blocking finding is left, and only the owner can clear it: every requirement (REQ-001 to REQ-004, REQ-010, REQ-011,
 REQ-020 to REQ-022, REQ-030 to REQ-035) was written by the planning pipeline rather than stated by the owner, and await the owner's ratification. Readiness
-certification (Stage 4) did not begin, because the gate forbids it on an un-excepted FAIL.
+certification (Stage 4) did not begin, because the gate forbids it on an un-excepted FAIL. Since then the owner has
+ratified every requirement one at a time (2026-12-12, and 2026-12-28 for REQ-034 and REQ-035); the gate has not been
+re-run.
 
 Fixed after the gate, in this run, and not re-gated:
 
@@ -79,7 +84,8 @@ Fixed after the gate, in this run, and not re-gated:
 - #354 now links each puppeteer-core source line it cites at the 24.3.1 and 25.17.0 tags. #356 titles its links and
   says Node 24 has been in maintenance since 2026-10-20.
 - The category sweep ran: PASS-WITH-FINDINGS. The "not applicable" calls fall outside the documented library
-  pattern (i18n, observability, recoverability, auth/authz, data concerns); each needs only the owner's agreement.
+  pattern (i18n, observability, recoverability, auth/authz, data concerns). All five were kept on 2026-12-28: none of
+  those surfaces exists in a change made of documents, one CI matrix edit and one unit test.
 
 Open non-blocking findings: #354's Context names only the caller's `stop()` where its Specification covers any stop;
 D-4's rejection of alternative (b) reads against the routing it applies; the audits judge claims at the current
@@ -94,11 +100,11 @@ in #355, and the inventory copy in #354's PR body.
 **Disposition**: 0 tracked, 5 committed here, 0 ignored, 0 undeterminable, 0 filed — of 5 artifacts (`T+C+G+D` partitions `S`; `F` counts filings and overlaps `G` and `D`)
 
 - **PRD** — `docs/requirements/corrections-2026-11-15-prd.md` [committed here] — lean profile: EARS
-  requirements REQ-001 to REQ-035. `dor_status: failed` on the provenance check only.
+  requirements REQ-001 to REQ-035. `dor_status: failed` on the problem-statement check only (re-run 2026-12-28).
 - **Requirements run report** — `docs/briefs/2026-11-15-requirements-corrections.md` [committed here]
 - **Solution design** — `docs/design/corrections-2026-11-15-solution-design.md` [committed here], brief
-  `docs/design/corrections-2026-11-15-brief.md` [committed here] — brief `status: draft` until the owner ratifies
-  the requirements and defaults D-1 to D-5.
+  `docs/design/corrections-2026-11-15-brief.md` [committed here] — brief `status: ratified` since 2026-12-28: the
+  requirements and D-2 to D-5 are owner-ratified, and D-1 follows from owner-ratified REQ-004.
 - **Feature files** — none (amended-absent): every item is prose or configuration work, and each acceptance
   criterion names the command or review that decides it.
 - **Scope brief** — `docs/briefs/2026-11-15-scope-corrections.md` [committed here]
@@ -107,8 +113,10 @@ in #355, and the inventory copy in #354's PR body.
 
 ## Next Steps
 
-- The owner ratifies, amends or drops each requirement and the defaults D-1 to D-5, one at a time, and
-  answers design questions Q-8 (a red Node 24 cell, #356) and Q-9 (a notice on #339–#342); then Stage 3.7 is re-run and Stage 4 certifies #354–#362.
-- The owner confirms or overrides the five out-of-pattern "not applicable" category calls.
+- Done: the owner ratified each requirement one at a time (2026-12-12, 2026-12-28) and D-2 to D-5 (2026-12-28), and
+  answered Q-9 (comment plus body notice on #339–#342). Q-8 (a red Node 24 cell, #356) was settled as fix first, and
+  the five out-of-pattern "not applicable" category calls were kept.
+- Next: Stage 3.7 is re-run and Stage 4 certifies #354–#362. The PRD's `dor_status` is `failed` on check 1: its
+  problem statement and success criteria still await the owner.
 - `/do` #354 first once certified; #362 waits for it. #355, #356 and #357–#361 do not depend on it.
 - The TypeScript 7 design's Node line stays held behind #335.

@@ -20,10 +20,10 @@ dor_status: failed
 
 # 2026-11-15 Corrections: Capture-Hang Premise, Error Naming, CI Node Lines, and Scope-Doc Claims — Product Requirements Document
 
-**Version**: 1.0
+**Version**: 1.1
 **Created**: 2026-11-15
-**Last Updated**: 2026-11-15
-**Status**: Draft — ratification pending (captured in autonomous mode; see § 8, § 12 and § 14)
+**Last Updated**: 2026-12-28
+**Status**: Requirements ratified — the owner ratified every requirement one at a time on 2026-12-12 and 2026-12-28 (§ 14). The problem statement and success criteria still await the owner (Readiness, check 1). Captured in autonomous mode on 2026-11-15; see § 8, § 12 and § 14.
 **Baseline**: `alexey-pelykh/puppeteer-capture` at `482eed3` (on `origin/main`), read 2026-11-15T07:55Z
 **Sources**:
 - S1 — scope working document `.tmp/scopes/findings-2026-11-15.md` (Stage 0, 2026-11-15): § Candidate findings, § Owner checkpoint, § Corpus Read.
@@ -34,8 +34,9 @@ S1 is local, gitignored scratch. Every fact this PRD relies on is restated in-ba
 depend on it.
 
 > **Provenance note.** No person was present during capture. The owner selected the four findings and confirmed
-> them as corrective work (S2); that selection is the only owner-ratified input. Every requirement below is
-> pipeline-authored (`AI-inferred-expansion`) and is ratification-pending. The problem statement and success
+> them as corrective work (S2). Every requirement below is pipeline-authored (`AI-inferred-expansion`), and the
+> owner ratified each one at a time: REQ-001 to REQ-004, REQ-010, REQ-011, REQ-020 to REQ-022 and REQ-030 to
+> REQ-033 on 2026-12-12, REQ-034 and REQ-035 on 2026-12-28 (§ 14). The problem statement and success
 > criteria are normally the owner's to author; they were composed from the sources and are ratification-pending.
 
 ## 1. TL;DR
@@ -112,16 +113,17 @@ dependency-alert or TypeScript 7 work.
 
 - **Appetite**: small batch — three documentation corrections or small edits (premise, error name, Node lines) and
   one audit of several thousand lines of committed documents. Hours of hands-on work per item; the audit is the largest.
-  Circuit breaker: if the audit finds that more than one doc set needs rework beyond line corrections, stop, record
-  what was found, and return to the owner instead of rewriting the sets. (Proposed by the pipeline; ratification
-  pending.)
+  Circuit breaker: each audit stops itself. An audit stops, records what it found, and returns to the owner when its
+  own set needs rework beyond line corrections, or its claims outgrow one reviewable change; the other audits go on.
+  (Owner-ratified 2026-12-28.)
 - **Out of scope, not yet**:
   - The TypeScript 7 doc line (`docs/design/typescript-7-adoption-solution-design.md:25`). **Held** by the owner
     behind the TypeScript 7 decision (#335). No requirement here corrects it; the audit records it and leaves it.
   - Implementing the watchdog (#340), the start/stop deadlock fix (#339), bounding `stop()` (#341) or the
     documentation of the new error (#342). Those are existing items; this PRD only corrects their premise.
-  - Amending the bodies or requirements of existing issues #332–#352. Corrections to #339–#342 are recorded as
-    comments that link the corrected documents (REQ-003); their requirements stay as the owner left them.
+  - Amending the bodies or requirements of existing issues #332–#352, apart from the one-line notice REQ-003 adds
+    to the top of the #339–#342 bodies. Corrections to #339–#342 are recorded as comments that link the corrected
+    documents, each announced by that notice (REQ-003); their requirements stay as the owner left them.
   - A finding about a dangling section reference in the operator's own Claude configuration. It lives in another
     repository and is tracked there.
 - **Explicitly not building**:
@@ -161,7 +163,8 @@ Sketch altitude; the design belongs to the solution design document.
 
 1. **Premise correction**: edit the five capture-hang documents so each states the `protocolTimeout` bound, lists
    which waits stay endless and why, and cites the line or test behind each statement; post one comment on each of
-   #339–#342 linking the corrected documents.
+   #339–#342 linking the corrected documents, and add a one-line notice at the top of each of those bodies linking
+   that comment.
 2. **Error name**: make the README, the export and `err.name` agree, by documentation or by code, with a test that
    holds them together.
 3. **Node lines**: make CI test every Node LTS line inside `engines.node`, each named explicitly.
@@ -191,7 +194,8 @@ Sketch altitude; the design belongs to the solution design document.
 
 ## 8. Open Questions
 
-Each names the pending owner decision it touches. None is answered here.
+Each names the pending owner decision it touches. OQ-1 to OQ-4 stay open; none is answered here. The owner
+answered OQ-5 to OQ-7 on 2026-12-28 by ratifying design decisions D-2 and D-4.
 
 | ID | Question | Pending decision it touches | Default if unanswered |
 |---|---|---|---|
@@ -199,9 +203,9 @@ Each names the pending owner decision it touches. None is answered here.
 | OQ-2 | Does the corrected premise change the release type of the capture-hang change? | capture-hang release type | Unchanged; owner decides |
 | OQ-3 | The cleanup CDP calls `stop()` makes are bounded by `protocolTimeout` too. Does that change #341's priority? | #341 priority | Unchanged; owner decides |
 | OQ-4 | How should a `waitForTimeout()` settle when the caller's own `stop()` ends the capture? (Endless today, independent of `protocolTimeout`.) | waitForTimeout on stop | Stays out of scope, as #341 already carves it out |
-| OQ-5 | Align the error by documentation only, by an additional export, or by changing `err.name`? | none pending; public-API choice | Design recommends; owner ratifies |
-| OQ-6 | Should the audit correct false claims in its own change, or file one item per false claim? | none pending | Design recommends; owner ratifies |
-| OQ-7 | Claims in the deepmerge, minimatch, TypeScript 7, capture-hang and bump-invariants sets whose correction would pre-empt a pending decision (#332, #338, #335, capture-hang calls, #347): record only, or also file? | #332, #338, #335, #347, capture-hang calls | Record only; leave the document unchanged |
+| OQ-5 | Align the error by documentation only, by an additional export, or by changing `err.name`? | none pending; public-API choice | Answered: documentation plus a test, no API change (design D-2, owner-ratified 2026-12-28) |
+| OQ-6 | Should the audit correct false claims in its own change, or file one item per false claim? | none pending | Answered: correct in the audit's own change in phantom-required-checks only; file one new issue per false claim in the other five sets (design D-4, owner-ratified 2026-12-28) |
+| OQ-7 | Claims in the deepmerge, minimatch, TypeScript 7, capture-hang and bump-invariants sets whose correction would pre-empt a pending decision (#332, #338, #335, capture-hang calls, #347): record only, or also file? | #332, #338, #335, #347, capture-hang calls | Answered: record, and file one new issue per false claim, linked to the pending decision; leave the document unchanged (design D-4, owner-ratified 2026-12-28) |
 
 ## 10. Requirements
 
@@ -219,8 +223,8 @@ EARS pattern noted after each statement.
   - AC-001b: Given the five capture-hang files, When `grep -n "nothing bounds a frame request"` runs over them, Then it prints nothing, and every other sentence there that says a real-Chrome call waits without end is reworded or carries a note pointing at the bound table, BUT NOT a removal of the observed CI stalls (2026-09-19, 2026-11-14) from the documents, and BUT NOT an edit to a sentence that describes a mocked session.
 - **REQ-002**: For each of `start()`, `waitForTimeout()` and `stop()`, the capture-hang documents shall state whether a stalled frame leaves it waiting without end under the default `protocolTimeout`, and under `protocolTimeout: 0`, and shall cite the source line or test result that supports each statement. *(ubiquitous)*
   - AC: Given the corrected `docs/design/capture-hang-solution-design.md`, When read, Then it holds one statement per call per setting (at least six statements; the bound table holds eight cells), each with a `file:line` at a named revision or a named test, BUT NOT a statement with no citation.
-- **REQ-003**: When the capture-hang documents are corrected, each of #339, #340, #341 and #342 shall receive one comment that states the corrected premise in one or two sentences and links the corrected documents at the merged revision. *(event-driven)*
-  - AC: Given the merged correction, When `gh issue view {N} --comments` runs for each N in 339–342, Then each shows one such comment, BUT NOT an edit to the issue body, title, labels or state.
+- **REQ-003**: When the capture-hang documents are corrected, each of #339, #340, #341 and #342 shall receive one comment that states the corrected premise in one or two sentences and links the corrected documents at the merged revision, and a one-line notice at the top of its body that says the premise is corrected and links that comment. *(event-driven)* (Amended 2026-12-28 by the owner's answer to design Q-9: comment plus body notice.)
+  - AC: Given the merged correction, When `gh issue view {N} --comments` runs for each N in 339–342, Then each shows one such comment, and its body opens with the one-line notice linking that comment, BUT NOT any other edit to the issue body, or an edit to its title, labels or state.
 - **REQ-004**: If a sentence in the capture-hang documents states or depends on a pending owner decision (watchdog default and off-switch, option and error names, `stop()` after a stall, release type, #341 priority, `waitForTimeout()` on stop), then the correction shall leave that decision unanswered and shall add the premise's bearing on it as an open question naming the decision. *(unwanted behaviour)*
   - AC: Given the diff of the correction, When read, Then no requirement ID, design-decision ID, acceptance criterion, option name, error name or numeric default is added, removed or changed, BUT NOT the absence of open-question rows carrying OQ-1 to OQ-4 of this PRD.
 
@@ -273,32 +277,32 @@ The six sets, as committed at `482eed3`:
 | A-1 | Every CDP call the library makes goes through a puppeteer-core `Connection` created with the launch/connect `protocolTimeout` | technical | 🟡 | `BrowserLauncher.ts:334` (24.3.1); the `CDPSession.send` path is not yet traced at every version | The REQ-002 item traces `session.send` to `CallbackRegistry` at 24.3.1 and 25.17.0 | Some call stays unbounded and REQ-001's statement is too broad |
 | A-2 | The two CI stalls (2026-09-19, 2026-11-14) are the `start()` deadlock and not an unbounded CDP call | technical | 🟡 | Both hit the first frame of a capture (capture-hang PRD § 1); the deadlock path is in § 2 | #343 spike, or a log of a stalled run showing a `protocolTimeout` rejection | The premise correction understates the problem |
 | A-3 | Node 26 is an LTS line on 2026-11-15 (`lts/*` resolved to `v26.13.1`) | technical | 🟢 | CI job 132360535486 log (S1) | `https://nodejs.org/dist/index.json` `lts` field for `v26.` | REQ-020's list of lines is wrong |
-| A-4 | A tested Node line need not be tested on both OSes | scope | 🟡 | pipeline-proposed | owner ratification | under- or over-testing |
+| A-4 | A tested Node line need not be tested on both OSes | scope | 🟡 | pipeline-proposed | No longer load-bearing: under owner-ratified D-3 (2026-12-28), every tested Node line runs on both ubuntu-24.04 and windows-2022 | under- or over-testing |
 | A-5 | The six sets hold few enough CI/runtime/tooling claims for one audit item | scope | 🟡 | several thousand lines; claim density unknown | Stage 3 granularity evaluation | the audit item splits; falsified at Stage 3, split into one item per set (#357–#362) |
-| A-6 | The appetite (small batch) holds | scope | 🟡 | pipeline-proposed | owner ratification | rescoping |
+| A-6 | The appetite (small batch) holds | scope | 🟡 | pipeline-proposed | Owner-ratified 2026-12-28, with the stop rule "each audit stops itself" (§ 3) | rescoping |
 
 ## 14. Source Traceability
 
 `user-stated` is reserved for the owner's 2026-11-15 checkpoint answers (S2). Every requirement below is
-pipeline-authored and needs the owner's one-at-a-time ratification.
+pipeline-authored, and the owner ratified each one at a time, on the date in the `Ratified` column.
 
 | Req ID | Source | Object | Feature | Layer | Confidence | Origin | Ratified |
 |---|---|---|---|---|---|---|---|
-| REQ-001 | S1 F-hang-premise, S3 | capture-hang documents | hang-premise | functional | 🟢 | AI-inferred-expansion | pending |
-| REQ-002 | S3 (code reading; S1's narrower claim corrected) | capture-hang documents | hang-premise | functional | 🟡 | AI-inferred-expansion | pending |
-| REQ-003 | S1 § Corpus Read, S2 | capture-hang issues | hang-premise | functional | 🟢 | AI-inferred-expansion | pending |
-| REQ-004 | S2 (pending decisions) | capture-hang documents | hang-premise | constraint | 🟢 | AI-inferred-expansion | pending |
-| REQ-010 | S1 F-error-name, S3 | missing-arguments error | error-name | functional | 🟢 | AI-inferred-expansion | pending |
-| REQ-011 | R3 | missing-arguments error | error-name | constraint | 🟢 | AI-inferred-expansion | pending |
-| REQ-020 | S1 F-node24, S3 | CI Node matrix | node-lines | functional | 🟢 | AI-inferred-expansion | pending |
-| REQ-021 | S3 (`lts/*` moved from 24 to 26 with no commit) | CI Node matrix | node-lines | constraint | 🟡 | AI-inferred-expansion | pending |
-| REQ-022 | S3 (`CLAUDE.md` § Testing names only `LTS jod`) | CI Node matrix | node-lines | functional | 🟢 | AI-inferred-expansion | pending |
-| REQ-030 | S1 § Seed enrichment Bucket 3, S2 | audit record | claim-audit | functional | 🟢 | AI-inferred-expansion | pending |
-| REQ-031 | S2 | audit record | claim-audit | functional | 🟢 | AI-inferred-expansion | pending |
-| REQ-032 | S2 (hold; pending decisions) | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | pending |
-| REQ-033 | S3 (the Stage 0 finding cited only 25.17.0) | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | pending |
-| REQ-034 | `SECURITY.md` | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | pending |
-| REQ-035 | S2 | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | pending |
+| REQ-001 | S1 F-hang-premise, S3 | capture-hang documents | hang-premise | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-002 | S3 (code reading; S1's narrower claim corrected) | capture-hang documents | hang-premise | functional | 🟡 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-003 | S1 § Corpus Read, S2 | capture-hang issues | hang-premise | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12; amendment owner 2026-12-28 (Q-9) |
+| REQ-004 | S2 (pending decisions) | capture-hang documents | hang-premise | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-010 | S1 F-error-name, S3 | missing-arguments error | error-name | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-011 | R3 | missing-arguments error | error-name | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-020 | S1 F-node24, S3 | CI Node matrix | node-lines | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-021 | S3 (`lts/*` moved from 24 to 26 with no commit) | CI Node matrix | node-lines | constraint | 🟡 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-022 | S3 (`CLAUDE.md` § Testing names only `LTS jod`) | CI Node matrix | node-lines | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-030 | S1 § Seed enrichment Bucket 3, S2 | audit record | claim-audit | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-031 | S2 | audit record | claim-audit | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-032 | S2 (hold; pending decisions) | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-033 | S3 (the Stage 0 finding cited only 25.17.0) | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-034 | `SECURITY.md` | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-28 |
+| REQ-035 | S2 | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-28 |
 
 ## 15. Cross-Cutting and Non-Functional Concerns
 
@@ -334,17 +338,21 @@ touched.
 | Version | Date | Change | Rationale | Impact |
 |---|---|---|---|---|
 | 1.0 | 2026-11-15 | Created from the 2026-11-15 findings and the owner's checkpoint answers | Corrective route (owner-confirmed) | New PRD; feeds `/design-solution` |
+| 1.1 | 2026-12-28 | Owner ratification applied: every requirement ratified (§ 14); REQ-003 amended to add a body notice (Q-9); § 3 circuit breaker made per set (A-6); OQ-5 to OQ-7 answered by D-2 and D-4; DoR re-run, `failed` on check 1 | Owner ratification sitting, 2026-12-12 and 2026-12-28 | OQ-1 to OQ-4 stay open |
 
 ## Readiness (Definition of Ready, `/capture-requirements` § dor-gate)
 
+Re-run on 2026-12-28, after the owner's ratification, by a reviewer in a fresh context that read this document in
+full.
+
 | Check | Result | Note |
 |---|---|---|
-| 1 Validated problem statement | pass (content) | § 2, evidence re-run at `482eed3`; framing composed autonomously, ratification pending |
+| 1 Validated problem statement | **FAIL** | § 2 has content: current state, affected users, why now, evidence re-run at `482eed3`. But the framing was composed autonomously, and the provenance note under the header says it is still ratification-pending; no owner answer validates it. The 2026-11-15 run graded this check `pass (content)` on the same facts |
 | 2 Explicit out-of-scope | pass | § 3, four deferrals and three never-builds |
 | 3 Success and telemetry metrics | pass | leading L1–L4, lagging G1–G2, gates D1–D2 |
 | 4 Non-functional concerns | pass | § 15, every subsection content or N/A with rationale |
 | 5 Feature completeness | N/A | lean profile omits § 13 by declaration |
-| 6 Requirement provenance | **FAIL** | all fifteen requirements are pipeline-authored and await the owner's one-at-a-time ratification; this run was autonomous |
+| 6 Requirement provenance | pass | all fifteen requirements are pipeline-authored and each is owner-ratified one at a time (§ 14); REQ-003's amendment comes from the owner's 2026-12-28 answer to Q-9 |
 
-Verdict: `failed` on check 6 only. Remediation: the owner ratifies or rejects each row in § 14, then the gate is
-re-run and `dor_status` rewritten.
+Verdict: `failed` on check 1 only. Remediation: the owner validates or amends the problem statement (§ 2) and the
+success criteria (§ 4), then the gate is re-run and `dor_status` rewritten.

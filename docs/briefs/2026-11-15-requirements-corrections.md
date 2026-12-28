@@ -3,7 +3,7 @@ type: requirements-brief
 date: 2026-11-15
 source: docs/requirements/corrections-2026-11-15-prd.md
 workflow: /scope Stage 1 → /capture-requirements (autonomous, no person present)
-status: draft
+status: ratified
 ---
 
 # Requirements brief: 2026-11-15 corrections
@@ -21,8 +21,8 @@ runtime and tooling claims nobody checked against their source.
 
 1. The five capture-hang documents state the `protocolTimeout` bound (REQ-001) and, for `start()`,
    `waitForTimeout()` and `stop()`, whether a stalled frame leaves each waiting without end, with a citation each
-   (REQ-002). Issues #339–#342 get one linking comment each, with no body edits (REQ-003). No pending decision is
-   answered (REQ-004).
+   (REQ-002). Issues #339–#342 get one linking comment each, and a one-line notice at the top of each body that
+   links it (REQ-003, amended 2026-12-28). No pending decision is answered (REQ-004).
 2. The README, the export and `err.name` of the missing-arguments error agree, held by a test (REQ-010); a change
    to `err.name` or the exports is logged as a public-API change (REQ-011).
 3. CI tests every Node LTS line inside `engines.node` (22, 24, 26), each named explicitly, and `CLAUDE.md` lists
@@ -34,7 +34,7 @@ runtime and tooling claims nobody checked against their source.
 
 ## Key decisions
 
-1. **Lean profile** — four small corrective items; ratification pending.
+1. **Lean profile** — four small corrective items; kept on 2026-12-28, because the profile fits them.
 2. **The Stage 0 finding was itself corrected** — "the only endless wait is `start()`" is too narrow: a
    `waitForTimeout()` pending when a stop ends the capture with no recorded failure also waits without end
    (already recorded in the capture-hang design, R6/DD-10). REQ-002 asks for a cited statement per call.
@@ -51,9 +51,12 @@ runtime and tooling claims nobody checked against their source.
 
 ## Stats
 
-- Requirements: 15 (4 features); all pipeline-authored, all ratification-pending.
-- Open questions: 7 (four name a pending owner decision).
-- `dor_status: failed` — check 6 (provenance) only; every other check passes.
+- Requirements: 15 (4 features); all pipeline-authored, all owner-ratified one at a time (2026-12-12, and
+  2026-12-28 for REQ-034 and REQ-035).
+- Open questions: 7 (four name a pending owner decision and stay open; OQ-5 to OQ-7 are answered by owner-ratified
+  D-2 and D-4).
+- `dor_status: failed` — re-run 2026-12-28: check 1 (problem statement) only, because the framing still awaits the
+  owner; check 6 (provenance) now passes.
 
 ## Full requirements document
 
