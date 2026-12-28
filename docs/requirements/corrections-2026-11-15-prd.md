@@ -23,10 +23,10 @@ dor_status: failed
 **Version**: 1.1
 **Created**: 2026-11-15
 **Last Updated**: 2026-12-28
-**Status**: Requirements ratified — the owner ratified every requirement one at a time on 2026-12-12 and 2026-12-28 (§ 14). The problem statement and success criteria still await the owner (Readiness, check 1). Captured in autonomous mode on 2026-11-15; see § 8, § 12 and § 14.
+**Status**: Requirements ratified — the owner ratified every requirement one at a time on 2026-12-12 and 2026-12-28 (§ 14). The owner confirmed the success criteria (§ 4) on 2026-12-28. The problem statement (§ 2) still awaits the owner (Readiness, check 1). Captured in autonomous mode on 2026-11-15; see § 8, § 12 and § 14.
 **Baseline**: `alexey-pelykh/puppeteer-capture` at `482eed3` (on `origin/main`), read 2026-11-15T07:55Z
 **Sources**:
-- S1 — scope working document `.tmp/scopes/findings-2026-11-15.md` (Stage 0, 2026-11-15): § Candidate findings, § Owner checkpoint, § Corpus Read.
+- S1 — the scope run's working document, kept outside the repository (Stage 0, 2026-11-15): § Candidate findings, § Owner checkpoint, § Corpus Read.
 - S2 — owner checkpoint answers of 2026-11-15, recorded in S1 § Owner checkpoint: the four selected findings, the corrective classification, the hold on the TypeScript 7 doc line.
 - S3 — facts re-run by this stage on 2026-11-15 (commands and printed lines in § 2 Evidence).
 
@@ -37,7 +37,8 @@ depend on it.
 > them as corrective work (S2). Every requirement below is pipeline-authored (`AI-inferred-expansion`), and the
 > owner ratified each one at a time: REQ-001 to REQ-004, REQ-010, REQ-011, REQ-020 to REQ-022 and REQ-030 to
 > REQ-033 on 2026-12-12, REQ-034 and REQ-035 on 2026-12-28 (§ 14). The problem statement and success
-> criteria are normally the owner's to author; they were composed from the sources and are ratification-pending.
+> criteria are normally the owner's to author; they were composed from the sources. The owner confirmed the
+> success criteria (§ 4) on 2026-12-28; the problem statement (§ 2) is still awaiting the owner.
 
 ## 1. TL;DR
 
@@ -112,7 +113,8 @@ dependency-alert or TypeScript 7 work.
 ## 3. Boundaries
 
 - **Appetite**: small batch — three documentation corrections or small edits (premise, error name, Node lines) and
-  one audit of several thousand lines of committed documents. Hours of hands-on work per item; the audit is the largest.
+  six set audits, one per set (D-5), over several thousand lines of committed documents. Hours of hands-on work per
+  item; the audits are the largest.
   Circuit breaker: each audit stops itself. An audit stops, records what it found, and returns to the owner when its
   own set needs rework beyond line corrections, or its claims outgrow one reviewable change; the other audits go on.
   (Owner-ratified 2026-12-28.)
@@ -354,5 +356,5 @@ full.
 | 5 Feature completeness | N/A | lean profile omits § 13 by declaration |
 | 6 Requirement provenance | pass | all fifteen requirements are pipeline-authored and each is owner-ratified one at a time (§ 14); REQ-003's amendment comes from the owner's 2026-12-28 answer to Q-9 |
 
-Verdict: `failed` on check 1 only. Remediation: the owner validates or amends the problem statement (§ 2) and the
-success criteria (§ 4), then the gate is re-run and `dor_status` rewritten.
+Verdict: `failed` on check 1 only. The owner confirmed the success criteria (§ 4) on 2026-12-28. Remediation: the
+owner validates or amends the problem statement (§ 2), then the gate is re-run and `dor_status` rewritten.
