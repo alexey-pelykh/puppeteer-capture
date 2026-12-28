@@ -1,7 +1,7 @@
 # Solution Design: 2026-11-15 Corrections (capture-hang premise, error name, CI Node lines, scope-doc claim audit)
 
 **Created**: 2026-11-15
-**PRD**: [`docs/requirements/corrections-2026-11-15-prd.md`](../requirements/corrections-2026-11-15-prd.md) (`dor_status: failed` — DoR check 1 only: the problem statement and success criteria were composed by the pipeline and await the owner; all fifteen requirements are owner-ratified)
+**PRD**: [`docs/requirements/corrections-2026-11-15-prd.md`](../requirements/corrections-2026-11-15-prd.md) (`dor_status: failed` — DoR check 1 only: the problem statement was composed by the pipeline and awaits the owner; the owner confirmed the success criteria on 2026-12-28; all fifteen requirements are owner-ratified)
 **Baseline**: `482eed3` (on `origin/main`), 2026-11-15
 **Mode**: autonomous (no person present). Every decision below was written as an author-chosen default. The owner
 ratified D-2 to D-5 on 2026-12-28, and D-1 follows from owner-ratified REQ-004 (§ 12). The design was put to the two
@@ -19,7 +19,7 @@ latency target), Integration (no external system).
   body notice that links it (REQ-003).
 - G2: the README, the export and `err.name` of the missing-arguments error agree, held by a test (REQ-010, REQ-011).
 - G3: CI tests Node 22, 24 and 26, each named explicitly, and `CLAUDE.md` says so (REQ-020–REQ-022).
-- G4: one audit record lists every CI, runtime and tooling claim in the six 2026-11-14 sets with source and
+- G4: six audit records, one per 2026-11-14 set, list every CI, runtime and tooling claim in the sets with source and
   verdict, and every false claim is corrected, tracked or held (REQ-030–REQ-035).
 - Driver: the owner's pending capture-hang decisions (watchdog default and off-switch, release type, #341
   priority) rest on the premise G1 corrects. The design supplies facts to those decisions; it decides none of them.
@@ -302,7 +302,7 @@ review. No AI component: the plan's AI/LLM section is N/A.
 
 | ID | Decision | Alternatives | Why | Status |
 |---|---|---|---|---|
-| D-1 | C1 adds a paragraph and a bound table and changes no requirement or decision text | rewrite the capture-hang requirements around the corrected premise | rewriting would answer the pending watchdog, release-type and #341 decisions (REQ-004) | follows from owner-ratified REQ-004 (2026-12-28) |
+| D-1 | C1 adds a paragraph and a bound table and changes no requirement or decision text | rewrite the capture-hang requirements around the corrected premise | rewriting would answer the pending watchdog, release-type and #341 decisions (REQ-004) | follows from REQ-004 (owner-ratified 2026-12-12); settled 2026-12-28 |
 | D-2 | C2 by documentation plus a test, no API change | (b) set `this.name = 'MissingRequiredArgs'`; (c) also export the class under its own name | (b) changes a public value callers may match; (c) widens the API surface for a naming fix; the doc route fixes the reader's problem with no compatibility cost | owner-ratified 2026-12-28 (resolves PRD OQ-5) |
 | D-3 | C3 adds `lts/krypton` to `build` and pins `integration` to `26` | (b) add Node 24 to `integration` (doubles 118 cells); (c) a separate single-OS Node 24 job; (d) keep `lts/*` and add `lts/krypton` to `build` | (b) costs 118 cells; (c) adds a job and a context for the same coverage as two build cells; (d) leaves a moving alias, which is how Node 24 dropped out unseen (REQ-021) | owner-ratified 2026-12-28 |
 | D-4 | C4 corrects false claims in place only in phantom-required-checks, the one set no pending item freezes, and files one issue per false claim in the other five | (b) file an issue for every false claim; (c) correct everything in place; (d) decide per line whether a pending decision covers it | (b) multiplies items for one-line fixes; (c) breaks REQ-032; (d) leaves the executor to judge what the owner's pending calls cover, which is the judgment REQ-032 exists to withhold | owner-ratified 2026-12-28 (resolves PRD OQ-6, OQ-7) |
@@ -428,5 +428,6 @@ as fix first, from the owner's 2026-11-14 required-checks decision (§ 14). The 
 | UX | BLOCKING-CONCERN; first re-check STILL-BLOCKING; second re-check RESOLVED | C1 corrected one sentence and left other "unbounded" sentences contradicting it with nothing saying which wins; the `0` cells lacked citations; the audit record had no path, header or full row schema; `unverifiable` rows had no next step; a row could not name a commit not yet merged; only one README error entry would state its `err.name` | C1 steps 2–3: the paragraph says `start()` stays endless; the inventory is built by reading, with the search only a seed; five kinds; per-call notes that cite a table row, on their own line; the inventory committed beside the table; an independent full-read review in CAP-PREMISE; a fourth table row for `start()` setup calls; citations added; § 4 C4 gives the path, header and eight fields; step 5 routes `unverifiable` rows and uses `corrected in PR #N`; both README entries state `err.name` |
 
 **Build gate.** The owner ratified every PRD § 14 row, one at a time, on 2026-12-12 and 2026-12-28. The PRD's
-`dor_status` stays `failed`, on check 1 only: its problem statement and success criteria await the owner. `/do`
+`dor_status` stays `failed`, on check 1 only: its problem statement awaits the owner (the success criteria were
+confirmed on 2026-12-28). `/do`
 confirms the owner has ratified the PRD § 14 rows an item cites before it builds that item.

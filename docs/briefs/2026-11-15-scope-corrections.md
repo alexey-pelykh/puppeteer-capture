@@ -64,7 +64,7 @@ Item 6 was settled on 2026-12-28 without asking the owner, for the reason it sta
 ## Stats
 
 - **Work Items**: 9 in GitHub Issues (alexey-pelykh/puppeteer-capture)
-- **Ready**: none certified — Stage 4 did not run (see the gate below); each item carries a ratification-pending build-gate note
+- **Ready**: none certified — Stage 4 did not run (see the gate below); ratification finished on 2026-12-28 and the gates have not re-run since
 - **Gaps accepted**: 0/9
 - **Deferred**: 0/9
 
@@ -117,6 +117,6 @@ in #355, and the inventory copy in #354's PR body.
   answered Q-9 (comment plus body notice on #339–#342). Q-8 (a red Node 24 cell, #356) was settled as fix first, and
   the five out-of-pattern "not applicable" category calls were kept.
 - Next: Stage 3.7 is re-run and Stage 4 certifies #354–#362. The PRD's `dor_status` is `failed` on check 1: its
-  problem statement and success criteria still await the owner.
+  problem statement still awaits the owner; the owner confirmed the success criteria on 2026-12-28.
 - `/do` #354 first once certified; #362 waits for it. #355, #356 and #357–#361 do not depend on it.
 - The TypeScript 7 design's Node line stays held behind #335.
