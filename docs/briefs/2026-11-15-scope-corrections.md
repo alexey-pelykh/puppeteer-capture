@@ -103,7 +103,7 @@ in #355, and the inventory copy in #354's PR body.
 **Disposition**: 0 tracked, 5 committed here, 0 ignored, 0 undeterminable, 0 filed — of 5 artifacts (`T+C+G+D` partitions `S`; `F` counts filings and overlaps `G` and `D`)
 
 - **PRD** — `docs/requirements/scope-claims-audit-prd.md` [committed here] — lean profile: EARS
-  requirements REQ-001 to REQ-035. `dor_status: failed` on the problem-statement check only (re-run 2026-12-28).
+  requirements REQ-030 to REQ-035 (REQ-001 to REQ-022 moved to #354, #355 and #356 on 2026-12-28). `dor_status: failed` on the problem-statement check only (re-run 2026-12-28).
 - **Requirements run report** — `docs/briefs/2026-11-15-requirements-corrections.md` [committed here]
 - **Solution design** — `docs/design/scope-claims-audit-solution-design.md` [committed here], brief
   `docs/design/scope-claims-audit-brief.md` [committed here] — brief `status: ratified` since 2026-12-28: the
