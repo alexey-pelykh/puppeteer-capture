@@ -1,12 +1,15 @@
 ---
 type: requirements-brief
 date: 2026-11-15
-source: docs/requirements/corrections-2026-11-15-prd.md
+source: docs/requirements/scope-claims-audit-prd.md
 workflow: /scope Stage 1 → /capture-requirements (autonomous, no person present)
 status: ratified
 ---
 
 # Requirements brief: 2026-11-15 corrections
+
+> 2026-12-28: the owner split this run's requirements by domain. REQ-001–004 now live in #354, REQ-010/011 in #355,
+> REQ-020–022 in #356, and REQ-030–035 in `docs/requirements/scope-claims-audit-prd.md`.
 
 ## Problem being solved
 
@@ -60,4 +63,4 @@ runtime and tooling claims nobody checked against their source.
 
 ## Full requirements document
 
-`docs/requirements/corrections-2026-11-15-prd.md`
+`docs/requirements/scope-claims-audit-prd.md`
