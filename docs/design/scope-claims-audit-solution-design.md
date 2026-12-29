@@ -1,7 +1,7 @@
 # Solution Design: Scope-Document Claim Audit (CI, runtime and tooling claims in the six 2026-11-14 scope sets)
 
 **Created**: 2026-11-15
-**PRD**: [`docs/requirements/scope-claims-audit-prd.md`](../requirements/scope-claims-audit-prd.md) (`dor_status: failed` — check 1: the audit problem statement awaits owner confirmation; the owner confirmed the success criteria on 2026-12-28; every requirement is owner-ratified)
+**PRD**: [`docs/requirements/scope-claims-audit-prd.md`](../requirements/scope-claims-audit-prd.md) (`dor_status: failed` — check 1, set before the owner confirmed the audit problem statement on 2026-12-29; the gate is re-run next; the owner confirmed the success criteria on 2026-12-28; every requirement is owner-ratified)
 **Baseline**: `482eed3` (on `origin/main`), 2026-11-15
 **Mode**: autonomous (no person present). Every decision below was written as an author-chosen default. The owner
 ratified D-4 and D-5 on 2026-12-28 (§ 12). The design was put to the two ratification lenses (§ 17).
@@ -94,8 +94,9 @@ eight fields:
    - **By reference, no new item** (REQ-035): a capture-hang premise row names the premise item only where that
      item's committed inventory lists the line (so the capture-hang audit runs after the premise item merges); a premise claim the inventory lacks is a `false` row of a frozen set,
      and gets its own new issue that links the premise item. The TypeScript 7
-     doc line (`docs/design/typescript-7-adoption-solution-design.md:25`) reads `held: the owner's TypeScript 7
-     call (#335)`.
+     doc line (`docs/design/typescript-7-adoption-solution-design.md:25`) gets one row, which quotes only its Node-line
+     clause about `.github/workflows/ci.yml` and reads `held: the owner's TypeScript 7 call (#335)`. Any clause of
+     that line about another workflow gets no row and is routed per step 6.
    - **`unverifiable`**: where an open issue's acceptance criteria or specification rest on the claim, file one
      issue per such row (`Related:` that issue) and name it; otherwise the routing reads `recorded`.
 6. Leave out of the record and of every issue the audit files, whatever the verdict, each claim about a GitHub Actions workflow other than `.github/workflows/ci.yml` and each claim whose correction would describe a security weakness; route them privately per `SECURITY.md` (REQ-034).
@@ -145,7 +146,7 @@ D-1 moved to #354, D-2 to #355 and D-3 to #356 on 2026-12-28, each with its § 1
 
 | ID | Decision | Alternatives | Why | Status |
 |---|---|---|---|---|
-| D-4 | C4 corrects false claims in place only in phantom-required-checks, the one set no pending item freezes, and files one issue per false claim in the other five | (b) file an issue for every false claim; (c) correct everything in place; (d) decide per line whether a pending decision covers it | (b) multiplies items for one-line fixes; (c) breaks REQ-032; (d) leaves the executor to judge what the owner's pending calls cover, which is the judgment REQ-032 exists to withhold | owner-ratified 2026-12-28 (resolves PRD OQ-6, OQ-7) |
+| D-4 | C4 corrects false claims in place only in phantom-required-checks, the one set no pending item freezes, and files one issue per false claim in the other five | (b) file an issue for every false claim; (c) correct everything in place; (d) decide per line whether a pending decision covers it | (b) adds an issue for each one-line fix in the free set, where D-4 fixes them in place; (c) breaks REQ-032; (d) leaves the executor to judge what the owner's pending calls cover, which is the judgment REQ-032 exists to withhold | owner-ratified 2026-12-28 (resolves PRD OQ-6, OQ-7) |
 | D-5 | C4 runs as six items, one per set, each writing its own record `docs/audits/{set}-claims-audit.md` | (b) one item and one record with a section per set; (c) one issue comment per set | (b) exceeds one reviewable change, and six PRs appending to one file conflict; (c) a comment is not reviewable alongside the corrections and is not a dated committed snapshot (PRD § 15.6) | owner-ratified 2026-12-28 |
 
 ## 12b. Alternatives Considered and Drawbacks
@@ -233,6 +234,6 @@ in the text that moved to #354, #355 and #356.
 | UX | BLOCKING-CONCERN; first re-check STILL-BLOCKING; second re-check RESOLVED | C1 corrected one sentence and left other "unbounded" sentences contradicting it with nothing saying which wins; the `0` cells lacked citations; the audit record had no path, header or full row schema; `unverifiable` rows had no next step; a row could not name a commit not yet merged; only one README error entry would state its `err.name` | C1 steps 2–3: the paragraph says `start()` stays endless; the inventory is built by reading, with the search only a seed; five kinds; per-call notes that cite a table row, on their own line; the inventory committed beside the table; an independent full-read review in CAP-PREMISE; a fourth table row for `start()` setup calls; citations added; § 4 C4 gives the path, header and eight fields; step 5 routes `unverifiable` rows and uses `corrected in PR #N`; both README entries state `err.name` |
 
 **Build gate.** The owner ratified every PRD § 14 row, one at a time, on 2026-12-12 and 2026-12-28. The PRD's
-`dor_status` stays `failed`, on check 1 only: the audit problem statement awaits owner confirmation (the success
-criteria were confirmed on 2026-12-28). `/do`
+`dor_status` stays `failed`, on check 1 only, until the gate is re-run: the owner confirmed the audit problem
+statement on 2026-12-29 (the success criteria were confirmed on 2026-12-28). `/do`
 confirms the owner has ratified the PRD § 14 rows an item cites before it builds that item.

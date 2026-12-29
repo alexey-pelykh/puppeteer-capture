@@ -19,7 +19,7 @@ dor_status: failed
 **Version**: 1.2
 **Created**: 2026-11-15
 **Last Updated**: 2026-12-28
-**Status**: Requirements ratified — the owner ratified every requirement one at a time on 2026-12-12 and 2026-12-28 (§ 14). The owner confirmed the success criteria (§ 4) on 2026-12-28. The problem statement (§ 2) awaits owner confirmation (Readiness, check 1). Captured in autonomous mode on 2026-11-15; see § 8, § 12 and § 14. Split by domain on 2026-12-28 by the owner's decision (§ 16).
+**Status**: Requirements ratified — the owner ratified every requirement one at a time on 2026-12-12 and 2026-12-28 (§ 14). The owner confirmed the success criteria (§ 4) on 2026-12-28. The owner confirmed the problem statement (§ 2) on 2026-12-29; the Readiness gate is re-run next. Captured in autonomous mode on 2026-11-15; see § 8, § 12 and § 14. Split by domain on 2026-12-28 by the owner's decision (§ 16).
 **Baseline**: `alexey-pelykh/puppeteer-capture` at `482eed3` (on `origin/main`), read 2026-11-15T07:55Z
 **Sources**:
 - S1 — the scope run's working document, kept outside the repository (Stage 0, 2026-11-15): § Candidate findings, § Owner checkpoint, § Corpus Read.
@@ -33,8 +33,8 @@ depend on it.
 > them as corrective work (S2). Every requirement below is pipeline-authored (`AI-inferred-expansion`), and the
 > owner ratified each one at a time: REQ-030 to REQ-033 on 2026-12-12, REQ-034 and REQ-035 on 2026-12-28 (§ 14).
 > The problem statement and success criteria are normally the owner's to author; they were composed from the
-> sources. The owner confirmed the success criteria (§ 4) on 2026-12-28; the problem statement (§ 2) is still
-> awaiting the owner.
+> sources. The owner confirmed the success criteria (§ 4) on 2026-12-28 and the problem statement (§ 2) on
+> 2026-12-29.
 
 > **Split by domain (2026-12-28).** The owner split the 2026-11-15 corrections by domain. REQ-001 to REQ-004 now
 > live in #354, REQ-010 and REQ-011 in #355, and REQ-020 to REQ-022 in #356. This PRD keeps the claim audit
@@ -49,7 +49,7 @@ on the capture-hang, dependency-alert or TypeScript 7 work.
 
 ## 2. Problem Statement
 
-**Awaiting owner confirmation** (Readiness, check 1).
+**Owner-confirmed 2026-12-29**.
 
 The six 2026-11-14 scope sets carry CI, runtime and tooling claims that nobody checked against their source; two are
 known false; the owner's pending decisions on #332, #335, #338, #347 and the capture-hang choices rest on those
@@ -143,7 +143,7 @@ The six sets, as committed at `482eed3`:
 | bump-invariants-unchecked | `docs/requirements/bump-invariants-unchecked-prd.md`, `docs/design/bump-invariants-unchecked-solution-design.md`, `docs/design/bump-invariants-unchecked-design-brief.md`, `docs/briefs/2026-11-14-scope-bump-invariants-unchecked.md`, `docs/features/bump-invariants-checker.feature.md`, `docs/features/bump-puppeteer-precommit-check.feature.md` |
 | minimatch-alert | `docs/requirements/minimatch-alert-prd.md`, `docs/requirements/minimatch-alert-requirements-brief.md`, `docs/design/minimatch-alert-solution-design.md`, `docs/design/minimatch-alert-brief.md`, `docs/briefs/2026-11-14-scope-minimatch-alert.md` |
 | deepmerge-alert | `docs/requirements/deepmerge-alert-prd.md`, `docs/design/deepmerge-alert-solution-design.md`, `docs/design/deepmerge-alert-brief.md`, `docs/briefs/2026-11-14-scope-deepmerge-alert.md` |
-| typescript-7 | `docs/requirements/typescript-7-toolchain-prd.md`, `docs/requirements/typescript-7-toolchain.feature.md`, `docs/design/typescript-7-adoption-solution-design.md`, `docs/design/typescript-7-adoption-brief.md`, `docs/briefs/2026-11-14-scope-typescript-7-blocked.md` |
+| typescript-7-blocked | `docs/requirements/typescript-7-toolchain-prd.md`, `docs/requirements/typescript-7-toolchain.feature.md`, `docs/design/typescript-7-adoption-solution-design.md`, `docs/design/typescript-7-adoption-brief.md`, `docs/briefs/2026-11-14-scope-typescript-7-blocked.md` |
 | capture-hang | `docs/requirements/capture-hang-prd.md`, `docs/requirements/capture-hang.feature.md`, `docs/design/capture-hang-solution-design.md`, `docs/design/capture-hang-brief.md`, `docs/briefs/2026-11-14-scope-capture-hang.md` |
 | phantom-required-checks | `docs/requirements/phantom-required-checks-prd.md`, `docs/requirements/phantom-required-checks.feature.md`, `docs/design/phantom-required-checks-solution-design.md`, `docs/design/phantom-required-checks-brief.md`, `docs/briefs/2026-11-14-scope-phantom-required-checks.md` |
 
@@ -167,7 +167,7 @@ A-1 and A-2 moved to #354, and A-3 and A-4 to #356, on 2026-12-28 (owner decisio
 | ID | Assumption | Type | Confidence | Evidence | Validation plan | Risk if wrong |
 |---|---|---|---|---|---|---|
 | A-5 | The six sets hold few enough CI/runtime/tooling claims for one audit item | scope | 🟡 | several thousand lines; claim density unknown | Stage 3 granularity evaluation | the audit item splits; falsified at Stage 3, split into one item per set (#357–#362) |
-| A-6 | The appetite (small batch) holds | scope | 🟡 | pipeline-proposed | Owner-ratified 2026-12-28, with the stop rule "each audit stops itself" (§ 3) | rescoping |
+| A-6 | The appetite (small batch) holds | scope | 🟡 | pipeline-proposed | The owner ratified the stop rule "each audit stops itself" (§ 3) on 2026-12-28, inside a question that stated the small-batch size as fact; the size itself was not put to the owner | rescoping |
 
 ## 14. Source Traceability
 
@@ -228,8 +228,8 @@ N/A — the audit changes documents and files issues only. The Node-line cell bu
 
 ## Readiness (Definition of Ready, `/capture-requirements` § dor-gate)
 
-`dor_status: failed`. Reason: check 1: the audit problem statement awaits owner confirmation. Set on 2026-12-28 after
-the split by domain; the full gate is not re-run here. It is re-run after the owner confirms § 2.
+`dor_status: failed`. Reason: check 1: the audit problem statement awaited owner confirmation. Set on 2026-12-28 after
+the split by domain; the full gate is not re-run here. The owner confirmed § 2 on 2026-12-29; the gate is re-run next.
 
 The table below is the run of 2026-12-28 before the split, kept as the record of that run. It graded the PRD while it
 still held all four findings.
@@ -246,5 +246,5 @@ full.
 | 5 Feature completeness | N/A | lean profile omits § 13 by declaration |
 | 6 Requirement provenance | pass | all fifteen requirements are pipeline-authored and each is owner-ratified one at a time (§ 14); REQ-003's amendment comes from the owner's 2026-12-28 answer to Q-9 |
 
-Verdict: `failed` on check 1 only. The owner confirmed the success criteria (§ 4) on 2026-12-28. Remediation: the
-owner validates or amends the problem statement (§ 2), then the gate is re-run and `dor_status` rewritten.
+Verdict: `failed` on check 1 only. The owner confirmed the success criteria (§ 4) on 2026-12-28 and the problem
+statement (§ 2) on 2026-12-29. Remediation: the gate is re-run and `dor_status` rewritten.

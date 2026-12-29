@@ -119,7 +119,7 @@ in #355, and the inventory copy in #354's PR body.
 - Done: the owner ratified each requirement one at a time (2026-12-12, 2026-12-28) and D-2 to D-5 (2026-12-28), and
   answered Q-9 (comment plus body notice on #339–#342). Q-8 (a red Node 24 cell, #356) was settled as fix first, and
   the five out-of-pattern "not applicable" category calls were kept.
-- Next: Stage 3.7 is re-run and Stage 4 certifies #354–#362. The PRD's `dor_status` is `failed` on check 1: its
-  problem statement still awaits the owner; the owner confirmed the success criteria on 2026-12-28.
+- Next: Stage 3.7 is re-run and Stage 4 certifies #354–#362. The PRD's `dor_status` is `failed` on check 1 until
+  the gate is re-run: the owner confirmed its problem statement on 2026-12-29 and its success criteria on 2026-12-28.
 - `/do` #354 first once certified; #362 waits for it. #355, #356 and #357–#361 do not depend on it.
 - The TypeScript 7 design's Node line stays held behind #335.

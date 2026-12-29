@@ -33,7 +33,8 @@ runtime and tooling claims nobody checked against their source.
 4. An audit record lists every CI, runtime or tooling claim in the six sets with its source and verdict
    (REQ-030); each false claim is corrected or tracked (REQ-031); documents tied to pending decisions are recorded
    and left unchanged (REQ-032); version-dependent claims are checked at the subject's version and its oldest
-   supported one (REQ-033); security-relevant findings go through `SECURITY.md` (REQ-034).
+   supported one (REQ-033); security-relevant findings go through `SECURITY.md` (REQ-034); the capture-hang premise
+   claims and the TypeScript 7 doc line appear by reference to the item or hold that owns them (REQ-035).
 
 ## Key decisions
 
@@ -58,8 +59,9 @@ runtime and tooling claims nobody checked against their source.
   2026-12-28 for REQ-034 and REQ-035).
 - Open questions: 7 (four name a pending owner decision and stay open; OQ-5 to OQ-7 are answered by owner-ratified
   D-2 and D-4).
-- `dor_status: failed` — re-run 2026-12-28: check 1 (problem statement) only, because the framing still awaits the
-  owner; check 6 (provenance) now passes.
+- `dor_status: failed` — re-run 2026-12-28: check 1 (problem statement) only, because the framing then awaited the
+  owner; check 6 (provenance) now passes. The owner confirmed the problem statement on 2026-12-29; the gate is re-run
+  next.
 
 ## Full requirements document
 
