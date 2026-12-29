@@ -73,29 +73,35 @@ Item 6 was settled on 2026-12-28 without asking the owner, for the reason it sta
 
 ## Coverage Quality Gate (Stage 3.7)
 
-**Verdict: FAIL** — one blocking finding is left, and only the owner can clear it: every requirement (REQ-001 to REQ-004, REQ-010, REQ-011,
-REQ-020 to REQ-022, REQ-030 to REQ-035) was written by the planning pipeline rather than stated by the owner, and await the owner's ratification. Readiness
-certification (Stage 4) did not begin, because the gate forbids it on an un-excepted FAIL. Since then the owner has
-ratified every requirement one at a time (2026-12-12, and 2026-12-28 for REQ-034 and REQ-035); the gate has not been
-re-run.
+**Verdict: PASS-WITH-FINDINGS** (independent re-run on 2026-12-29, a fresh-context judge over commit `0a025e8`). No
+blocking finding is open.
 
-Fixed after the gate, in this run, and not re-gated:
+Gate history:
 
-- The audits could have quoted claims about other workflows into public records. #357–#362 step 7 and AC-6, PRD
-  REQ-034 and design C4 step 6 now leave out every claim about a workflow other than `.github/workflows/ci.yml`,
-  whatever its verdict, and route it through the private channel `SECURITY.md` names.
-- #354 now links each puppeteer-core source line it cites at the 24.3.1 and 25.17.0 tags. #356 titles its links and
-  says Node 24 has been in maintenance since 2026-10-20.
-- The category sweep ran: PASS-WITH-FINDINGS. The "not applicable" calls fall outside the documented library
-  pattern (i18n, observability, recoverability, auth/authz, data concerns). All five were kept on 2026-12-28: none of
-  those surfaces exists in a change made of documents, one CI matrix edit and one unit test.
+- 2026-11-15: FAIL. Every requirement was pipeline-authored and not yet ratified. The owner then ratified each one, one
+  at a time (2026-12-12, and 2026-12-28 for REQ-034 and REQ-035).
+- 2026-12-28: FAIL on three blocking findings, all closed before the re-run. #360 could have quoted a clause about a
+  workflow other than `.github/workflows/ci.yml`; it now quotes only the Node-line clause. #354's four puppeteer-core
+  links now quote their anchored line in the link text. #356's Node release links are pinned or carry a no-anchor
+  note.
+- 2026-12-29: PASS-WITH-FINDINGS. Every requirement traces to an owner answer, every requirement has an item that
+  builds it, and every item has a requirement behind it.
 
-Open non-blocking findings: #354's Context names only the caller's `stop()` where its Specification covers any stop;
-D-4's rejection of alternative (b) reads against the routing it applies; the audits judge claims at the current
-baseline rather than at each set's scope commit, which interacts with #356; #358 has no route for a false claim
-tied to #333 or #334; audit AC-2 samples are graded by the auditor; no item owns the PRD's D1 and G1 measurements;
-REQ-035 and #362's routing differ. Two cut candidates, recommended only: the NotChromeHeadlessShell `err.name` line
-in #355, and the inventory copy in #354's PR body.
+The owner decided four findings on 2026-12-29: REQ-034 wins over REQ-031 and REQ-032 for claims about other workflows;
+a premise claim #354's inventory missed gets its own new issue (REQ-035 amended); #355 keeps its
+NotChromeHeadlessShell line; #354 drops its PR-body copy of the inventory.
+
+The five "not applicable" category calls (i18n, observability, recoverability, auth/authz, data concerns) were kept by
+the orchestrator on 2026-12-28, not by an owner answer: none of those surfaces exists in a change made of documents,
+one CI matrix edit and one unit test.
+
+Open non-blocking findings, not fixed:
+
+- No item owns the 30- and 60-day readings of G1, G2 and D1.
+- The audits' AC-2 sample is drawn from the auditor's own extraction method.
+- The audits judge claims at the current baseline, so a CI Node claim's verdict depends on whether #356 merged first.
+- #358 has no route for a false claim that an open #333 or #334 body rests on.
+- The appetite's size was stated, not put to the owner; all nine items are Should or Could.
 
 ## Artifacts Produced
 
@@ -103,7 +109,7 @@ in #355, and the inventory copy in #354's PR body.
 **Disposition**: 0 tracked, 5 committed here, 0 ignored, 0 undeterminable, 0 filed — of 5 artifacts (`T+C+G+D` partitions `S`; `F` counts filings and overlaps `G` and `D`)
 
 - **PRD** — `docs/requirements/scope-claims-audit-prd.md` [committed here] — lean profile: EARS
-  requirements REQ-030 to REQ-035 (REQ-001 to REQ-022 moved to #354, #355 and #356 on 2026-12-28). `dor_status: failed` on the problem-statement check only (re-run 2026-12-28).
+  requirements REQ-030 to REQ-035 (REQ-001 to REQ-022 moved to #354, #355 and #356 on 2026-12-28). `dor_status: passed` (re-run 2026-12-29).
 - **Requirements run report** — `docs/briefs/2026-11-15-requirements-corrections.md` [committed here]
 - **Solution design** — `docs/design/scope-claims-audit-solution-design.md` [committed here], brief
   `docs/design/scope-claims-audit-brief.md` [committed here] — brief `status: ratified` since 2026-12-28: the
@@ -119,7 +125,6 @@ in #355, and the inventory copy in #354's PR body.
 - Done: the owner ratified each requirement one at a time (2026-12-12, 2026-12-28) and D-2 to D-5 (2026-12-28), and
   answered Q-9 (comment plus body notice on #339–#342). Q-8 (a red Node 24 cell, #356) was settled as fix first, and
   the five out-of-pattern "not applicable" category calls were kept.
-- Next: Stage 3.7 is re-run and Stage 4 certifies #354–#362. The PRD's `dor_status` is `failed` on check 1 until
-  the gate is re-run: the owner confirmed its problem statement on 2026-12-29 and its success criteria on 2026-12-28.
+- Next: Stage 4 certifies #354–#362. The PRD's `dor_status` is `passed` (re-run 2026-12-29).
 - `/do` #354 first once certified; #362 waits for it. #355, #356 and #357–#361 do not depend on it.
 - The TypeScript 7 design's Node line stays held behind #335.

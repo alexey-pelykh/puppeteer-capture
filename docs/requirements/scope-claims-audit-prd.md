@@ -11,14 +11,14 @@ features:
 artifacts:
   design-doc: docs/design/scope-claims-audit-solution-design.md
   design-brief: docs/design/scope-claims-audit-brief.md
-dor_status: failed
+dor_status: passed
 ---
 
 # Scope-Document Claim Audit: CI, Runtime and Tooling Claims in the Six 2026-11-14 Scope Sets — Product Requirements Document
 
 **Version**: 1.3
 **Created**: 2026-11-15
-**Last Updated**: 2026-12-28
+**Last Updated**: 2026-12-29
 **Status**: Requirements ratified — the owner ratified every requirement one at a time on 2026-12-12 and 2026-12-28 (§ 14). The owner confirmed the success criteria (§ 4) on 2026-12-28. The owner confirmed the problem statement (§ 2) on 2026-12-29; the Readiness gate is re-run next. Captured in autonomous mode on 2026-11-15; see § 8, § 12 and § 14. Split by domain on 2026-12-28 by the owner's decision (§ 16).
 **Baseline**: `alexey-pelykh/puppeteer-capture` at `482eed3` (on `origin/main`), read 2026-11-15T07:55Z
 **Sources**:
@@ -59,7 +59,8 @@ documents.
   - **Unchecked claims in scope documents.** The six 2026-11-14 sets (§ 10.4) total several thousand lines across
     `docs/requirements/`, `docs/design/`, `docs/briefs/` and `docs/features/`. Two claims in them are already known
     false: the hang premise (its evidence is in #354), and `docs/design/typescript-7-adoption-solution-design.md:25`,
-    which says CI runs Node `lts/jod` in every integration cell (integration runs `lts/*`). The second is held (§ 3).
+    whose Node clause reads "CI runs on `ubuntu-24.04` and `windows-2022`, Node `lts/jod`" while the integration job runs
+    `lts/*`. The second is held (§ 3).
 
 ## 3. Boundaries
 
@@ -225,12 +226,13 @@ N/A — the audit changes documents and files issues only. The Node-line cell bu
 | 1.0 | 2026-11-15 | Created from the 2026-11-15 findings and the owner's checkpoint answers | Corrective route (owner-confirmed) | New PRD; feeds `/design-solution` |
 | 1.1 | 2026-12-28 | Owner ratification applied: every requirement ratified (§ 14); REQ-003 amended to add a body notice (Q-9); § 3 circuit breaker made per set (A-6); OQ-5 to OQ-7 answered by D-2 and D-4; DoR re-run, `failed` on check 1 | Owner ratification sitting, 2026-12-12 and 2026-12-28 | OQ-1 to OQ-4 stay open |
 | 1.2 | 2026-12-28 | Split by domain: renamed from `corrections-2026-11-15-prd.md`; REQ-001 to REQ-004 (with L1, G2, D2, A-1, A-2, OQ-1 to OQ-4, R1, R2 and the premise evidence) moved to #354; REQ-010 and REQ-011 (with L2, OQ-5, R3) to #355; REQ-020 to REQ-022 (with L3, A-3, A-4, R4) to #356; § 2 replaced by the audit's problem, awaiting owner confirmation; `dor_status` `failed` on check 1 | Owner decision "Split by domain", 2026-12-28 | This PRD holds REQ-030 to REQ-035; § 14 points at each moved requirement; OQ-1 to OQ-4 stay open in #354 |
-| 1.3 | 2026-12-29 | Owner confirmed § 2. Owner amendments: REQ-031 and REQ-032's check defer to REQ-034 for claims REQ-034 covers; REQ-035 gives a premise claim the premise-correction item's inventory missed its own new issue. Coverage-gate fixes applied. |
-
+| 1.3 | 2026-12-29 | Owner confirmed § 2. Owner amendments: REQ-031 and REQ-032's check defer to REQ-034 for claims REQ-034 covers; REQ-035 gives a premise claim the premise-correction item's inventory missed its own new issue. Coverage-gate fixes applied. | Owner answers of 2026-12-29 and the coverage-gate findings | `dor_status` re-run by an independent judge: passed |
 ## Readiness (Definition of Ready, `/capture-requirements` § dor-gate)
 
-`dor_status: failed`. Reason: check 1: the audit problem statement awaited owner confirmation. Set on 2026-12-28 after
-the split by domain; the full gate is not re-run here. The owner confirmed § 2 on 2026-12-29; the gate is re-run next.
+`dor_status: passed`. Re-run on 2026-12-29 by an independent judge in a fresh context, after the owner confirmed § 2:
+1 validated problem statement pass (owner-confirmed 2026-12-29); 2 explicit out-of-scope pass; 3 success and telemetry
+metrics pass (owner-confirmed 2026-12-28); 4 non-functional concerns pass; 5 feature completeness N/A (lean profile);
+6 requirement provenance pass (REQ-030 to REQ-035 owner-ratified, with the owner's 2026-12-29 amendments).
 
 The table below is the run of 2026-12-28 before the split, kept as the record of that run. It graded the PRD while it
 still held all four findings.
@@ -247,5 +249,5 @@ full.
 | 5 Feature completeness | N/A | lean profile omits § 13 by declaration |
 | 6 Requirement provenance | pass | all fifteen requirements are pipeline-authored and each is owner-ratified one at a time (§ 14); REQ-003's amendment comes from the owner's 2026-12-28 answer to Q-9 |
 
-Verdict: `failed` on check 1 only. The owner confirmed the success criteria (§ 4) on 2026-12-28 and the problem
-statement (§ 2) on 2026-12-29. Remediation: the gate is re-run and `dor_status` rewritten.
+Verdict of that 2026-12-28 run: `failed` on check 1 only. The owner's confirmations (§ 4 on 2026-12-28, § 2 on
+2026-12-29) and the 2026-12-29 re-run above cleared it.
