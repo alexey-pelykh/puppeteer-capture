@@ -16,7 +16,7 @@ dor_status: failed
 
 # Scope-Document Claim Audit: CI, Runtime and Tooling Claims in the Six 2026-11-14 Scope Sets — Product Requirements Document
 
-**Version**: 1.2
+**Version**: 1.3
 **Created**: 2026-11-15
 **Last Updated**: 2026-12-28
 **Status**: Requirements ratified — the owner ratified every requirement one at a time on 2026-12-12 and 2026-12-28 (§ 14). The owner confirmed the success criteria (§ 4) on 2026-12-28. The owner confirmed the problem statement (§ 2) on 2026-12-29; the Readiness gate is re-run next. Captured in autonomous mode on 2026-11-15; see § 8, § 12 and § 14. Split by domain on 2026-12-28 by the owner's decision (§ 16).
@@ -149,15 +149,15 @@ The six sets, as committed at `482eed3`:
 
 - **REQ-030**: The audit record shall list every claim about CI, runtime or tooling behaviour in the six sets, each with its `file:line`, the claim quoted, the source checked (a `file:line` at a named revision, a command with the line it printed, or a vendor document with its version or retrieval date), and a verdict of `holds`, `false` or `unverifiable`. *(ubiquitous)*
   - AC: Given a set's audit record, When read, Then its header names the set, its scope commit and the audit baseline, and every row carries `file:line`, the claim quoted, its kind, the source checked, the version checked, the verdict and the routing, BUT NOT a `holds` or `false` verdict with no cited source.
-- **REQ-031**: When the audit judges a claim `false`, the claim shall be corrected in a merged change, or covered by an open tracked item that quotes it, or — for a claim the owner holds — marked with that hold, and the audit record shall name which. *(event-driven)*
+- **REQ-031**: When the audit judges a claim `false`, the claim shall be corrected in a merged change, or covered by an open tracked item that quotes it, or — for a claim the owner holds — marked with that hold, or — for a claim REQ-034 covers — routed privately per `SECURITY.md`, and the audit record shall name which (owner amendment 2026-12-29: REQ-034 wins). *(event-driven)*
   - AC: Given the audit record, When each `false` row is read, Then it names the pull request that corrects it (`corrected in PR #N`), an open issue `#N`, the premise-correction item, or the owner's hold, BUT NOT a `false` row with none of these.
 - **REQ-032**: If a claim belongs to a document whose correction would pre-empt a pending owner decision (#332, #335 including the held TypeScript 7 doc line, #338, #347, or the pending capture-hang decisions), then the audit shall record the claim and its verdict and leave the document unchanged. *(unwanted behaviour)*
-  - AC: Given an audit pull request, When `git diff --stat` against its base runs, Then it modifies only its own record under `docs/audits/` and, for the phantom-required-checks set alone, lines of that set's files, BUT NOT the omission of the other sets' false claims from their records.
+  - AC: Given an audit pull request, When `git diff --stat` against its base runs, Then it modifies only its own record under `docs/audits/` and, for the phantom-required-checks set alone, lines of that set's files, BUT NOT the omission of the other sets' false claims from their records, except a claim REQ-034 covers (owner amendment 2026-12-29).
 - **REQ-033**: Where a claim concerns a tool, library or service whose behaviour depends on its version, the audit shall check it at the version the subject uses at the audit's baseline, and at the oldest version the subject supports when the claim covers a range. *(optional feature)*
   - AC: Given a row about puppeteer, Node or a GitHub Action, When read, Then it names the version(s) checked, BUT NOT only the newest version for a claim that covers the CI matrix.
 - **REQ-034**: If the audit finds a claim about a GitHub Actions workflow other than `.github/workflows/ci.yml`, whatever its verdict, or a claim whose correction would describe a security weakness, then the audit record and every issue the audit files shall leave it out, and the claim shall be reported through the private channel `SECURITY.md` names. *(unwanted behaviour)*
   - AC: Given the audit record, When read, Then it states that security-relevant findings were routed per `SECURITY.md`, BUT NOT any such finding itself.
-- **REQ-035**: The capture-hang premise claims and the TypeScript 7 doc line shall appear in the audit record by reference to the item or hold that owns them, not as new correction items. *(ubiquitous)*
+- **REQ-035**: The capture-hang premise claims and the TypeScript 7 doc line shall appear in the audit record by reference to the item or hold that owns them, not as new correction items. A capture-hang premise claim that the premise-correction item's committed inventory does not list gets one new issue that quotes it and links that item (owner amendment 2026-12-29). *(ubiquitous)*
   - AC: Given the capture-hang and typescript-7-blocked records, When read, Then those rows name the premise-correction item and the hold respectively, BUT NOT a second item for the same claim.
 
 ## 12. Assumption Registry
@@ -177,11 +177,11 @@ pipeline-authored, and the owner ratified each one at a time, on the date in the
 | Req ID | Source | Object | Feature | Layer | Confidence | Origin | Ratified |
 |---|---|---|---|---|---|---|---|
 | REQ-030 | S1 § Seed enrichment Bucket 3, S2 | audit record | claim-audit | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
-| REQ-031 | S2 | audit record | claim-audit | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
-| REQ-032 | S2 (hold; pending decisions) | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
+| REQ-031 | S2 | audit record | claim-audit | functional | 🟢 | AI-inferred-expansion | owner 2026-12-12; amendment owner 2026-12-29 (REQ-034 wins) |
+| REQ-032 | S2 (hold; pending decisions) | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-12; AC amendment owner 2026-12-29 (REQ-034 wins) |
 | REQ-033 | S3 (the Stage 0 finding cited only 25.17.0) | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-12 |
 | REQ-034 | `SECURITY.md` | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-28 |
-| REQ-035 | S2 | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-28 |
+| REQ-035 | S2 | audit record | claim-audit | constraint | 🟢 | AI-inferred-expansion | owner 2026-12-28; amendment owner 2026-12-29 (missed premise claim) |
 
 Moved requirements (each row, with its ratification date, now lives in the issue named):
 
@@ -225,6 +225,7 @@ N/A — the audit changes documents and files issues only. The Node-line cell bu
 | 1.0 | 2026-11-15 | Created from the 2026-11-15 findings and the owner's checkpoint answers | Corrective route (owner-confirmed) | New PRD; feeds `/design-solution` |
 | 1.1 | 2026-12-28 | Owner ratification applied: every requirement ratified (§ 14); REQ-003 amended to add a body notice (Q-9); § 3 circuit breaker made per set (A-6); OQ-5 to OQ-7 answered by D-2 and D-4; DoR re-run, `failed` on check 1 | Owner ratification sitting, 2026-12-12 and 2026-12-28 | OQ-1 to OQ-4 stay open |
 | 1.2 | 2026-12-28 | Split by domain: renamed from `corrections-2026-11-15-prd.md`; REQ-001 to REQ-004 (with L1, G2, D2, A-1, A-2, OQ-1 to OQ-4, R1, R2 and the premise evidence) moved to #354; REQ-010 and REQ-011 (with L2, OQ-5, R3) to #355; REQ-020 to REQ-022 (with L3, A-3, A-4, R4) to #356; § 2 replaced by the audit's problem, awaiting owner confirmation; `dor_status` `failed` on check 1 | Owner decision "Split by domain", 2026-12-28 | This PRD holds REQ-030 to REQ-035; § 14 points at each moved requirement; OQ-1 to OQ-4 stay open in #354 |
+| 1.3 | 2026-12-29 | Owner confirmed § 2. Owner amendments: REQ-031 and REQ-032's check defer to REQ-034 for claims REQ-034 covers; REQ-035 gives a premise claim the premise-correction item's inventory missed its own new issue. Coverage-gate fixes applied. |
 
 ## Readiness (Definition of Ready, `/capture-requirements` § dor-gate)
 
