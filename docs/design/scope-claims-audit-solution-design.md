@@ -1,7 +1,7 @@
 # Solution Design: Scope-Document Claim Audit (CI, runtime and tooling claims in the six 2026-11-14 scope sets)
 
 **Created**: 2026-11-15
-**PRD**: [`docs/requirements/scope-claims-audit-prd.md`](../requirements/scope-claims-audit-prd.md) (`dor_status: failed` — check 1, set before the owner confirmed the audit problem statement on 2026-12-29; the gate is re-run next; the owner confirmed the success criteria on 2026-12-28; every requirement is owner-ratified)
+**PRD**: [`docs/requirements/scope-claims-audit-prd.md`](../requirements/scope-claims-audit-prd.md) (`dor_status: passed`, re-run 2026-12-29 after the owner confirmed the audit problem statement; the owner confirmed the success criteria on 2026-12-28; every requirement is owner-ratified)
 **Baseline**: `482eed3` (on `origin/main`), 2026-11-15
 **Mode**: autonomous (no person present). Every decision below was written as an author-chosen default. The owner
 ratified D-4 and D-5 on 2026-12-28 (§ 12). The design was put to the two ratification lenses (§ 17).
@@ -234,6 +234,6 @@ in the text that moved to #354, #355 and #356.
 | UX | BLOCKING-CONCERN; first re-check STILL-BLOCKING; second re-check RESOLVED | C1 corrected one sentence and left other "unbounded" sentences contradicting it with nothing saying which wins; the `0` cells lacked citations; the audit record had no path, header or full row schema; `unverifiable` rows had no next step; a row could not name a commit not yet merged; only one README error entry would state its `err.name` | C1 steps 2–3: the paragraph says `start()` stays endless; the inventory is built by reading, with the search only a seed; five kinds; per-call notes that cite a table row, on their own line; the inventory committed beside the table; an independent full-read review in CAP-PREMISE; a fourth table row for `start()` setup calls; citations added; § 4 C4 gives the path, header and eight fields; step 5 routes `unverifiable` rows and uses `corrected in PR #N`; both README entries state `err.name` |
 
 **Build gate.** The owner ratified every PRD § 14 row, one at a time, on 2026-12-12 and 2026-12-28. The PRD's
-`dor_status` stays `failed`, on check 1 only, until the gate is re-run: the owner confirmed the audit problem
-statement on 2026-12-29 (the success criteria were confirmed on 2026-12-28). `/do`
+`dor_status` is `passed` (re-run 2026-12-29, after the owner confirmed the audit problem statement on 2026-12-29
+and the success criteria on 2026-12-28). `/do`
 confirms the owner has ratified the PRD § 14 rows an item cites before it builds that item.

@@ -60,8 +60,8 @@ runtime and tooling claims nobody checked against their source.
 - Open questions: 7 (four name a pending owner decision and stay open; OQ-5 to OQ-7 are answered by owner-ratified
   D-2 and D-4).
 - `dor_status: failed` — re-run 2026-12-28: check 1 (problem statement) only, because the framing then awaited the
-  owner; check 6 (provenance) now passes. The owner confirmed the problem statement on 2026-12-29; the gate is re-run
-  next.
+  owner. After the owner confirmed the audit problem statement on 2026-12-29, an independent re-run set the audit
+  PRD's `dor_status` to `passed`.
 
 ## Full requirements document
 
