@@ -13,8 +13,8 @@ Re-scoped 2026-12-28 to the audit design, after the owner split the 2026-11-15 c
 
 ## Problem
 
-The six scope document sets of 2026-11-14 carry unchecked CI, runtime and tooling claims. The PRD's problem
-statement (§ 2) awaits owner confirmation.
+The six scope document sets of 2026-11-14 carry unchecked CI, runtime and tooling claims. The owner confirmed the PRD's problem
+statement (§ 2) on 2026-12-29.
 
 ## Key Decisions
 
