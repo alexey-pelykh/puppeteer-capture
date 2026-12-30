@@ -2,7 +2,7 @@
 type: scope-brief
 date: 2026-11-15
 workflow: /scope
-status: open-pending
+status: final
 ---
 
 # Scope Brief: 2026-11-15 corrections (capture-hang premise, error name, Node lines, scope-document claims)
@@ -67,7 +67,10 @@ Item 6 was settled on 2026-12-28 without asking the owner, for the reason it sta
 ## Stats
 
 - **Work Items**: 9 in GitHub Issues (alexey-pelykh/puppeteer-capture)
-- **Ready**: none certified — Stage 4 did not run (see the gate below); ratification finished on 2026-12-28 and the gates have not re-run since
+- **Ready**: 9/9, each certified on its own by an independent readiness judge (Stage 4, rounds 1–4, 2026-12-29 to
+  2026-12-30). Round blockers, all closed in the items' own bodies: #354's sweep and trace records moved from the PR
+  body into committed files; #356 gained a propagation sweep whose every left-as-is line carries its reason; the
+  audits' AC-7 now separates `false` from `unverifiable` rows; #358 runs after #356 (owner decision 2026-12-30).
 - **Gaps accepted**: 0/9
 - **Deferred**: 0/9
 
@@ -105,8 +108,8 @@ Open non-blocking findings, not fixed:
 
 ## Artifacts Produced
 
-**Assertion**: 5/6 declared artifacts verified, 1 amended-absent, 0 repaired
-**Disposition**: 0 tracked, 5 committed here, 0 ignored, 0 undeterminable, 0 filed — of 5 artifacts (`T+C+G+D` partitions `S`; `F` counts filings and overlaps `G` and `D`)
+**Assertion**: 5/5 declared artifacts verified, 1 amended-absent (feature files, per the Stage 3.5 record), 0 repaired
+**Disposition**: 5 tracked, 0 committed here, 0 ignored, 0 undeterminable, 0 filed — of 5 artifacts (`T+C+G+D` partitions `S`; `F` counts filings and overlaps `G` and `D`)
 
 - **PRD** — `docs/requirements/scope-claims-audit-prd.md` [committed here] — lean profile: EARS
   requirements REQ-030 to REQ-035 (REQ-001 to REQ-022 moved to #354, #355 and #356 on 2026-12-28). `dor_status: passed` (re-run 2026-12-29).
@@ -117,14 +120,17 @@ Open non-blocking findings, not fixed:
 - **Feature files** — none (amended-absent): every item is prose or configuration work, and each acceptance
   criterion names the command or review that decides it.
 - **Scope brief** — `docs/briefs/2026-11-15-scope-corrections.md` [committed here]
-- **Work items** — 9 in GitHub Issues: #354–#362 (#362 blocked by #354)
+- **Work items** — 9 in GitHub Issues: #354–#362, all READY (#362 blocked by #354; #358 blocked by #356)
 - _No `user-stories` document_ — requirements are EARS; story-shaped work is tracked items.
 
 ## Next Steps
 
-- Done: the owner ratified each requirement one at a time (2026-12-12, 2026-12-28) and D-2 to D-5 (2026-12-28), and
-  answered Q-9 (comment plus body notice on #339–#342). Q-8 (a red Node 24 cell, #356) was settled as fix first, and
-  the five out-of-pattern "not applicable" category calls were kept.
-- Next: Stage 4 certifies #354–#362. The PRD's `dor_status` is `passed` (re-run 2026-12-29).
-- `/do` #354 first once certified; #362 waits for it. #355, #356 and #357–#361 do not depend on it.
+- Done: the owner ratified each requirement one at a time (2026-12-12, 2026-12-28), amended REQ-031, REQ-032 and
+  REQ-035 (2026-12-29), ratified D-2 to D-5 (2026-12-28), split the requirements by domain (2026-12-28), confirmed
+  the success criteria and the audit problem statement, and ordered #358 after #356 (2026-12-30). Q-8 was settled as
+  fix first. The five out-of-pattern "not applicable" category calls were kept by the orchestrator.
+- Next: merge PR #363 before any audit starts: #357–#362 cite `docs/requirements/scope-claims-audit-prd.md` and
+  `docs/design/scope-claims-audit-solution-design.md`, which reach `main` only with it.
+- Then `/do` #354 (priority high) first; #362 waits for it. #358 waits for #356. #355, #356, #357 and #359–#361 do
+  not depend on any other item here.
 - The TypeScript 7 design's Node line stays held behind #335.
