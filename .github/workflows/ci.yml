@@ -30,7 +30,7 @@ jobs:
           - lts/jod
 
     env:
-      PUPPETEER_VERSION: 25.17.0
+      PUPPETEER_VERSION: 25.18.1
 
     steps:
 
@@ -156,6 +156,7 @@ jobs:
           - '25.15.0'
           - '25.16.0'
           - '25.17.0'
+          - '25.18.1'
 
     steps:
 
